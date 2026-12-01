@@ -8,9 +8,6 @@ const GRIGIO = "0x808080";
 const A_TERRENO = 161;
 const Y_TERRENO = A_LIVELLO - A_TERRENO;
 const X_ROSA = 200;
-const L_OGGETTO = 80;
-const A_OGGETTO = 80;
-const COLORE_OGGETTO = "0x4A90E2";
 const A_TRAGUARDO = 400;
 const L_TRAGUARDO = 100;
 const X_TRAGUARDO = 10200;
@@ -19,44 +16,81 @@ const COLORE_TRAGUARDO = "0x00C853";
 const TRASPARENZA_TRAGUARDO = 0.4;
 const TRASPARENZA_TERRENO = 0; 
 
+const PERCORSO_LUNGHE = "assets/images/piattaforme_lunghe.png";
+const L_LUNGHE = 224;
+const A_LUNGHE = 18;
+const PERCORSO_CORTE = "assets/images/piattaforme_corte.png";
+const L_CORTE = 112;
+const A_CORTE = 18;
+const PERCORSO_MURI = "assets/images/muri.png";
+const L_MURI = 12;
+const A_MURI = 120;
+
+const LUNGA_MARRONE = 0;
+const LUNGA_GRIGIA = 1;
+const CORTA_MARRONE = 0;
+const CORTA_GRIGIA = 1;
+const CORTA_TAVOLO = 2;
+const MURO_1 = 0;
+const MURO_2 = 1;
+
+const A_ASSE_TAVOLO = 10;
 
 const SCALE = [
-    { x: 3295, y_alto: Y_TERRENO - 1119, l: 80, a: 1119 },
-    { x: 3020, y_alto: Y_TERRENO - 1430,  l: 100, a: 280 },
+    { x: 2975, y_alto: Y_TERRENO - 1119, l: 80, a: 1119 },
+    { x: 2700, y_alto: Y_TERRENO - 1430,  l: 100, a: 280 },
 ];
 
 const COLORE_SCALA = "0xFFD700";
-const TRASPARENZA_SCALA = 0.4;
+const TRASPARENZA_SCALA = 0;
 const VEL_SCALA = 300;
 const TASTO_SU = PP.key_codes.UP;
 const TASTO_GIU = PP.key_codes.DOWN;
-const PERCORSO_SFONDO = "assets/images/Mappa_LCG.png";
-const PERCORSO_CACAO = "assets/images/cacao.png";
+const PERCORSO_SFONDO = "assets/images/Mappa_LCG.png"; 
 
-const PIATTAFORME = [
-    // piattaforme lunghe
-    { x: 1147, y: Y_TERRENO - 150, l: 290, a: 21, colore: MARRONE },
-    { x: 1960, y: Y_TERRENO - 150, l: 290, a: 21, colore: MARRONE },
-    { x: 2415, y: Y_TERRENO - 150, l: 270, a: 21, colore: MARRONE },
-    { x: 3580, y: Y_TERRENO - 210, l: 280, a: 21, colore: MARRONE },
-    { x: 4460, y: Y_TERRENO - 290, l: 230, a: 21, colore: GRIGIO },
-    { x: 6240, y: Y_TERRENO - 445, l: 355, a: 21, colore: MARRONE },
-    // piattaforme corte
-    { x: 1445, y: Y_TERRENO - 295, l: 170, a: 21, colore: MARRONE },
-    { x: 2800, y: Y_TERRENO - 295, l: 170, a: 21, colore: MARRONE },
-    { x: 4135, y: Y_TERRENO - 140, l: 150, a: 21, colore: GRIGIO },
-    { x: 4790, y: Y_TERRENO - 425, l: 155, a: 21, colore: GRIGIO },
-    { x: 5900, y: Y_TERRENO - 295, l: 185, a: 21, colore: MARRONE },
-    { x: 6195, y: Y_TERRENO - 150, l: 185, a: 21, colore: MARRONE },
-    { x: 6740, y: Y_TERRENO - 295, l: 185, a: 21, colore: MARRONE },
-    { x: 6970, y: Y_TERRENO - 150, l: 215, a: 21, colore: MARRONE },
-    { x: 6520, y: Y_TERRENO - 565, l: 185, a: 21, colore: MARRONE },
-    { x: 7710, y: Y_TERRENO - 150, l: 185, a: 21, colore: GRIGIO },
-    { x: 7785, y: Y_TERRENO - 395, l: 175, a: 21, colore: GRIGIO },
-    { x: 9000, y: Y_TERRENO - 275, l: 175, a: 21, colore: GRIGIO },
-    { x: 9385, y: Y_TERRENO - 570, l: 200, a: 21, colore: MARRONE },
-    { x: 9560, y: Y_TERRENO - 150, l: 175, a: 21, colore: MARRONE },
-    { x: 10125, y: Y_TERRENO - 295, l: 150, a: 21, colore: MARRONE },
+const PIATTAFORME_LUNGHE = [
+    { x: 1147, y: Y_TERRENO - 150, frame: 0 },
+    { x: 1960, y: Y_TERRENO - 150, frame: 0 },
+    { x: 2415, y: Y_TERRENO - 150, frame: 0 },
+    { x: 3580, y: Y_TERRENO - 210, frame: 0 },
+    { x: 4460, y: Y_TERRENO - 290, frame: 1 },
+    { x: 6240, y: Y_TERRENO - 445, frame: 0 },
+    { x: 2345, y: Y_TERRENO - 710, frame: 0 },
+    { x: 2845, y: Y_TERRENO - 995, frame: 0 },
+    { x: 2700, y: Y_TERRENO - 1125, frame: 0 },
+    { x: 2170, y: Y_TERRENO - 1130, frame: 0 },
+    { x: 1180, y: Y_TERRENO - 995, frame: 0 },
+];
+
+const PIATTAFORME_CORTE = [
+    { x: 1445, y: Y_TERRENO - 295, frame: 0 },
+    { x: 2800, y: Y_TERRENO - 295, frame: 0 },
+    { x: 4135, y: Y_TERRENO - 140, frame: 1 },
+    { x: 4790, y: Y_TERRENO - 425, frame: 1 },
+    { x: 5900, y: Y_TERRENO - 295, frame: 2 },
+    { x: 6195, y: Y_TERRENO - 150, frame: 2 },
+    { x: 6740, y: Y_TERRENO - 295, frame: 0 },
+    { x: 6970, y: Y_TERRENO - 150, frame: 0 },
+    { x: 6520, y: Y_TERRENO - 565, frame: 0 },
+    { x: 7710, y: Y_TERRENO - 150, frame: 0 },
+    { x: 7785, y: Y_TERRENO - 395, frame: 0 },
+    { x: 9000, y: Y_TERRENO - 275, frame: 0 },
+    { x: 9385, y: Y_TERRENO - 570, frame: 0 },
+    { x: 9560, y: Y_TERRENO - 150, frame: 0 },
+    { x: 10125, y: Y_TERRENO - 295, frame: 1 },
+    { x: 1820, y: Y_TERRENO - 565, frame: 0 },
+    { x: 1045, y: Y_TERRENO - 575, frame: 0 },
+    { x: 910, y: Y_TERRENO - 700, frame: 0 },
+    { x: 1640, y: Y_TERRENO - 700, frame: 0 },
+    { x: 2595, y: Y_TERRENO - 570, frame: 0 },
+    { x: 3010, y: Y_TERRENO - 710, frame: 0 },
+];
+
+const MURI = [
+    { x: 5000, y: Y_TERRENO - A_MURI / 2, frame: 0 },
+];
+
+const PAVIMENTI = [
     // pavimenti
     { x: 980, y: Y_TERRENO - 385, l: 940, a: 18, colore: TERRA },
     { x: 2090, y: Y_TERRENO - 385, l: 710, a: 18, colore: TERRA },
@@ -66,46 +100,39 @@ const PIATTAFORME = [
     { x: 1460, y: Y_TERRENO - 776, l: 300, a: 18, colore: TERRA },
     { x: 1050, y: Y_TERRENO - 776, l: 280, a: 18, colore: TERRA },
     { x: 2760, y: Y_TERRENO - 1420, l: 430, a: 18, colore: TERRA },
-    // piattaforme corte 2
-    { x: 1820, y: Y_TERRENO - 565, l: 130, a: 21, colore: MARRONE },
-    { x: 1045, y: Y_TERRENO - 575, l: 150, a: 21, colore: MARRONE },
-    { x: 910, y: Y_TERRENO - 700, l: 150, a: 21, colore: MARRONE },
-    { x: 1640, y: Y_TERRENO - 700, l: 200, a: 21, colore: MARRONE },
-    { x: 2595, y: Y_TERRENO - 570, l: 140, a: 21, colore: MARRONE },
-    { x: 3010, y: Y_TERRENO - 710, l: 320, a: 21, colore: MARRONE },
-    // piattaforme lunghe 2
-    { x: 2345, y: Y_TERRENO - 710, l: 680, a: 21, colore: MARRONE },
-    { x: 2845, y: Y_TERRENO - 995, l: 200, a: 18, colore: MARRONE },
-    { x: 2700, y: Y_TERRENO - 1125, l: 225, a: 18, colore: MARRONE },
-    { x: 2170, y: Y_TERRENO - 1130, l: 275, a: 18, colore: MARRONE },
-    { x: 1180, y: Y_TERRENO - 995, l: 275, a: 18, colore: MARRONE },
 ];
 
-const SCELTE = [
+const PERCORSO_OGGETTI = "assets/images/oggetti_spritesheet.png";
+const L_FRAME_OGGETTO = 36;
+const A_FRAME_OGGETTO = 30;
+const FRAME_PER_OGGETTO = 2;
+const VELOCITA_ANIMAZIONE_OGGETTO = 4;
+
+export const SCELTE = [
     { testo: "E pensare che molte persone lo consumano, rovinandosi i polmoni!",
         corretta: "a",
-      a: { nome: "Tabacco", x: 850, y: Y_TERRENO - 820, percorso: PERCORSO_CACAO },
-      b: { nome: "Incenso", x: 950, y: Y_TERRENO - 820, percorso: "" } },
+      a: { nome: "Tabacco", x: 850, y: Y_TERRENO - 892, frame: 0 },
+      b: { nome: "Incenso", x: 885, y: Y_TERRENO - 892, frame:1 } },
     { testo: "E’ un ingrediente che amo aggiungere nei dolci. ",
         corretta: "b",
-        a: { nome: "Curcuma", x: 2000, y: Y_TERRENO - 40, percorso: "" },
-        b: { nome: "Cannella", x: 2100, y: Y_TERRENO - 40, percorso: "" } },
+        a: { nome: "Curcuma", x: 2050, y: Y_TERRENO - 65, frame: 2 },
+        b: { nome: "Cannella", x: 2085, y: Y_TERRENO - 65, frame: 3 } },
     { testo: "Il laboratorio dovrà aver pagato tanto per avere scorte di questa...",
         corretta: "a",
-      a: { nome: "Vaniglia", x: 4000, y: Y_TERRENO - 40, percorso: "" },
-      b: { nome: "Mandorla", x: 4100, y: Y_TERRENO - 40, percorso: "" } },
+      a: { nome: "Vaniglia", x: 4000, y: Y_TERRENO - 40, frame: 4 },
+      b: { nome: "Mandorla", x: 4100, y: Y_TERRENO - 40, frame: 5 } },
     { testo: "Una volta raffinato diventa proprio dolce!",
         corretta: "b",
-      a: { nome: "Caffè", x: 5000, y: Y_TERRENO - 40, percorso: "" },
-      b: { nome: "Cacao", x: 5100, y: Y_TERRENO - 40, percorso: "" } },
+      a: { nome: "Caffè", x: 5000, y: Y_TERRENO - 40, frame: 6 },
+      b: { nome: "Cacao", x: 5100, y: Y_TERRENO - 40, frame: 7 } },
     { testo: "Che sapore esotico!",
         corretta: "a",
-      a: { nome: "Datteri", x: 7500, y: Y_TERRENO - 40, percorso: "" },
-      b: { nome: "Miele", x: 7600, y: Y_TERRENO - 40, percorso: "" } },
+      a: { nome: "Datteri", x: 7500, y: Y_TERRENO - 40, frame: 8 },
+      b: { nome: "Miele", x: 7600, y: Y_TERRENO - 40, frame: 9 } },
     { testo: "Il calore di questo aroma è indescrivibile.",
         corretta: "b",
-      a: { nome: "Patchouli", x: 9000, y: Y_TERRENO - 40, percorso: "" },
-      b: { nome: "Fava tonka", x: 9100, y: Y_TERRENO - 40, percorso: "" } },
+      a: { nome: "Patchouli", x: 9000, y: Y_TERRENO - 40, frame: 10 },
+      b: { nome: "Fava tonka", x: 9100, y: Y_TERRENO - 40, frame: 11 } },
 ];
 
 const X_UOMO_MIN = 950;
@@ -121,8 +148,8 @@ const L_FRAME_UOMO = 128;
 const A_FRAME_UOMO = 144;
 const COLONNE_UOMINI = 8;
 const FRAME_PER_TIPO = COLONNE_UOMINI * 3;
-const L_HITBOX_UOMO = 60;
-const A_HITBOX_UOMO = 100;
+const L_HITBOX_UOMO = 90;
+const A_HITBOX_UOMO = 120;
 const X_HITBOX_UOMO = (L_FRAME_UOMO - L_HITBOX_UOMO) / 2;
 const Y_HITBOX_UOMO = A_FRAME_UOMO - A_HITBOX_UOMO;
 const Y_UOMO = Y_TERRENO - A_FRAME_UOMO / 2;
@@ -141,13 +168,19 @@ const VEL_CORSA = 350;
 const TASTO_SX = PP.key_codes.LEFT;
 const TASTO_DX = PP.key_codes.RIGHT;
 const ANTICIPO_CAMERA = 200;
-const PERCORSO_ROSA = "assets/images/rosa_spritesheet.png";
+const PERCORSO_ROSA = "assets/images/rosa_spritesheet1.png";
 const L_FRAME_ROSA = 128;
 const A_FRAME_ROSA = 144;
-const L_HITBOX_ROSA = 60;
-const A_HITBOX_ROSA = 100;
+const L_HITBOX_ROSA = 90;
+const A_HITBOX_ROSA = 120;
 const X_HITBOX_ROSA = (L_FRAME_ROSA - L_HITBOX_ROSA) / 2;
 const Y_HITBOX_ROSA = A_FRAME_ROSA - A_HITBOX_ROSA;
+
+const PERCORSO_CUORI = "assets/images/cuori.png";
+const L_FRAME_CUORI = 98;
+const A_FRAME_CUORI = 30;
+const X_CUORI = 30;
+const Y_CUORI = 30;
 
 let terreno;
 let rosa;
@@ -155,9 +188,9 @@ let uomo;
 let immagine_sfondo;
 let sulla_scala = false;
 let in_scala = false;
-let scelta_corrente = 0;
-let scelte_fatte = [];
-let partita_vinta = false;
+export let scelta_corrente = 0;
+export let scelte_fatte = [];
+export let partita_vinta = false;
 let ss_rosa;
 let animazione;
 let uomini;
@@ -166,7 +199,15 @@ let invulnerabile_fino;
 let colpita_fino;
 let rosa_ko;
 let ss_uomini;
-let qualcosa_storto = false;
+export let qualcosa_storto = false;
+let ss_lunghe;
+let ss_corte;
+let ss_muri;
+let ss_cuori;
+let cuori;
+let ss_oggetti;
+
+//preload livello
 
 function preload(s) {
     immagine_sfondo = PP.assets.image.load(s, PERCORSO_SFONDO);
@@ -174,22 +215,17 @@ function preload(s) {
         PERCORSO_ROSA, L_FRAME_ROSA, A_FRAME_ROSA);
     ss_uomini = PP.assets.sprite.load_spritesheet(s,
         PERCORSO_UOMINI, L_FRAME_UOMO, A_FRAME_UOMO);
-    carica_oggetti(s);
+    ss_lunghe = PP.assets.sprite.load_spritesheet(s, PERCORSO_LUNGHE, L_LUNGHE, A_LUNGHE);
+    ss_corte = PP.assets.sprite.load_spritesheet(s, PERCORSO_CORTE, L_CORTE, A_CORTE);
+    ss_muri = PP.assets.sprite.load_spritesheet(s, PERCORSO_MURI, L_MURI, A_MURI);
+    ss_cuori = PP.assets.sprite.load_spritesheet(s,
+    PERCORSO_CUORI, L_FRAME_CUORI, A_FRAME_CUORI);
+    ss_oggetti = PP.assets.sprite.load_spritesheet(s,
+    PERCORSO_OGGETTI, L_FRAME_OGGETTO, A_FRAME_OGGETTO);
 }
 
 
-function carica_oggetti(s) {
-    for (const scelta of SCELTE) {
-        carica_oggetto(s, scelta.a);
-        carica_oggetto(s, scelta.b);
-    }
-}
-
-function carica_oggetto(s, dati) {
-    if (dati.percorso != "") {
-        dati.immagine = PP.assets.image.load(s, dati.percorso);
-    }
-}
+//creazione livello
 
 function create(s) {
     uomini = [];
@@ -204,33 +240,14 @@ function create(s) {
     crea_uomini(s);
     crea_camera(s);
     crea_piattaforme(s);
+    crea_pavimenti(s);
     crea_scale(s);
     crea_oggetti(s);
     crea_traguardo(s);
+    crea_cuori(s);
 }
 
-
-function crea_oggetti(s) {
-    for (let numero = 0; numero < SCELTE.length; numero++) {
-        crea_oggetto(s, SCELTE[numero].a, numero);
-        crea_oggetto(s, SCELTE[numero].b, numero);
-    }
-}
-
-function crea_oggetto(s, dati, numero) {
-    let oggetto;
-    if (dati.percorso == "") {
-        oggetto = PP.shapes.rectangle_add(s,
-            dati.x, dati.y,
-            L_OGGETTO, A_OGGETTO, COLORE_OGGETTO, 1);
-    } else {
-        oggetto = PP.assets.image.add(s, dati.immagine,
-            dati.x, dati.y, 0.5, 0.5);
-    }
-    oggetto.numero_scelta = numero;
-    PP.physics.add(s, oggetto, PP.physics.type.STATIC);
-    PP.physics.add_collider_f(s, rosa, oggetto, tocca_oggetto);
-}
+//miscellanea1
 
 function azzera_scelte() {
     scelte_fatte = [];
@@ -243,10 +260,18 @@ function crea_sfondo(s) {
     PP.assets.image.add(s, immagine_sfondo, 0, A_LIVELLO, 0, 1);
 }
 
-function crea_camera(s) {
-    PP.physics.set_world_bounds(s, 0, 0, L_LIVELLO, A_LIVELLO);
-    PP.camera.set_bounds(s, 0, 0, L_LIVELLO, A_LIVELLO);
-    PP.camera.start_follow(s, rosa, -ANTICIPO_CAMERA, 0);
+function crea_cuori(s) {
+    cuori = PP.assets.sprite.add(s, ss_cuori, X_CUORI, Y_CUORI, 0, 0);
+    for (let colpi = 0; colpi <= COLPI_MAX; colpi++) {
+        PP.assets.sprite.animation_add_list(cuori, "cuori_" + colpi, [colpi], 1, 0);
+    }
+    cuori.tile_geometry.scroll_factor_x = 0;
+    cuori.tile_geometry.scroll_factor_y = 0;
+    aggiorna_cuori();
+}
+
+function aggiorna_cuori() {
+    PP.assets.sprite.animation_play(cuori, "cuori_" + colpi_subiti);
 }
 
 function crea_terreno(s) {
@@ -256,21 +281,7 @@ function crea_terreno(s) {
     PP.physics.add(s, terreno, PP.physics.type.STATIC);
 }
 
-
-function tocca_oggetto(s, a, b) {
-    if (rosa_ko) {
-        return;
-    }
-    let numero = b.numero_scelta;
-    if (numero == undefined) {
-        numero = a.numero_scelta;
-    }
-    if (scelte_fatte[numero] == "") {
-        scelte_fatte[numero] = "in_corso";
-        scelta_corrente = numero;
-        PP.scenes.start_overlay("scelta");
-    }
-}
+//rosa
 
 function crea_rosa(s) {
     rosa = PP.assets.sprite.add(s, ss_rosa,
@@ -282,13 +293,47 @@ function crea_rosa(s) {
         L_HITBOX_ROSA, A_HITBOX_ROSA, X_HITBOX_ROSA, Y_HITBOX_ROSA);
     PP.assets.sprite.animation_add(rosa, "fermo", 0, 2, 4, -1);
     PP.assets.sprite.animation_add(rosa, "cammina", 3, 6, 8, -1);
-    PP.assets.sprite.animation_add(rosa, "salto", 10, 10, 8, 0);
-    PP.assets.sprite.animation_add(rosa, "scala", 15, 18, 8, -1);
-    PP.assets.sprite.animation_add(rosa, "scala_ferma", 15, 15, 1, 0);
-    PP.assets.sprite.animation_add(rosa, "ko", 19, 19, 1, 0);
-    PP.assets.sprite.animation_add(rosa, "colpita", 20, 22, 6, 0);
+    PP.assets.sprite.animation_add(rosa, "salto", 7, 8, 4, -1);
+    PP.assets.sprite.animation_add(rosa, "scala", 10, 13, 8, -1);
+    PP.assets.sprite.animation_add(rosa, "scala_ferma", 12, 12, 1, 0);
+    PP.assets.sprite.animation_add(rosa, "ko", 15, 17, 1, 0);
+    PP.assets.sprite.animation_add(rosa, "colpita", 15, 17, 6, 0);
     animazione = "";
 }
+
+function colpita(s, a, b) {
+    let adesso = PP.timers.get_time(s);
+    if (rosa_ko || adesso < invulnerabile_fino) {
+        return;
+    }
+
+    let uomo = b;
+    if (uomo.x_min == undefined) {
+        uomo = a;
+    }
+
+    colpi_subiti = colpi_subiti + 1;
+    aggiorna_cuori();
+    ferma_rosa();
+    PP.physics.set_velocity_x(uomo, 0);
+
+    if (colpi_subiti >= COLPI_MAX) {
+        inizia_ko(s, uomo, adesso);
+    } else {
+        invulnerabile_fino = adesso + INVULNERABILITA;
+        colpita_fino = adesso + DURATA_COLPITA;
+        uomo.colpisce_fino = adesso + DURATA_COLPITA;
+    }
+}
+
+function ferma_rosa() {
+    PP.physics.set_velocity_x(rosa, 0);
+    if (in_scala) {
+        PP.physics.set_velocity_y(rosa, 0);
+    }
+}
+
+//uomini
 
 function crea_uomini(s) {
     for (const dati of UOMINI) {
@@ -319,6 +364,198 @@ function crea_uomo(s, dati) {
     PP.physics.set_velocity_x(uomo, VEL_UOMO);
     PP.physics.add_overlap_f(s, rosa, uomo, colpita);
     uomini.push(uomo);
+}
+
+function anima_uomo(uomo, adesso) {
+    let nuova = "cammina";
+    if (adesso < uomo.colpisce_fino) {
+        nuova = "colpisce";
+    } else if (uomo.fermo_fino > 0) {
+        nuova = "fermo";
+    }
+
+    if (nuova != uomo.animazione) {
+        uomo.animazione = nuova;
+        PP.assets.sprite.animation_play(uomo, nuova);
+    }
+}
+
+function ferma_uomo(uomo, adesso) {
+    let durata = FERMATA_MIN + Math.random() * (FERMATA_MAX - FERMATA_MIN);
+    uomo.fermo_fino = adesso + durata;
+    PP.physics.set_velocity_x(uomo, 0);
+}
+
+//camera, piattaforme, scale, oggetti, traguardo
+
+function crea_camera(s) {
+    PP.physics.set_world_bounds(s, 0, 0, L_LIVELLO, A_LIVELLO);
+    PP.camera.set_bounds(s, 0, 0, L_LIVELLO, A_LIVELLO);
+    PP.camera.start_follow(s, rosa, -ANTICIPO_CAMERA, 0);
+}
+
+function crea_pavimenti(s) {
+    for (const p of PAVIMENTI) {
+        crea_pavimento(s, p);
+    }
+}
+
+function crea_pavimento(s, p) {
+    let piattaforma = PP.shapes.rectangle_add(s,
+        p.x, p.y, p.l, p.a, p.colore, 1);
+    PP.physics.add(s, piattaforma, PP.physics.type.STATIC);
+    PP.physics.add_collider(s, rosa, piattaforma);
+}
+
+function crea_piattaforme(s) {
+    for (const p of PIATTAFORME_LUNGHE) {
+        crea_piattaforma(s, ss_lunghe, "lunga", p);
+    }
+    for (const p of PIATTAFORME_CORTE) {
+        let piattaforma = crea_piattaforma(s, ss_corte, "corta", p);
+        if (p.frame == CORTA_TAVOLO) {
+            PP.physics.set_collision_rectangle(piattaforma, L_CORTE, A_ASSE_TAVOLO, 0, 0);
+        }
+    }
+    for (const p of MURI) {
+        crea_piattaforma(s, ss_muri, "muro", p);
+    }
+}
+
+function crea_piattaforma(s, foglio, nome_foglio, p) {
+    let piattaforma = PP.assets.sprite.add(s, foglio, p.x, p.y, 0.5, 0.5);
+
+    let nome = nome_foglio + "_" + p.frame;
+    PP.assets.sprite.animation_add_list(piattaforma, nome, [p.frame], 1, 0);
+    PP.assets.sprite.animation_play(piattaforma, nome);
+
+    PP.physics.add(s, piattaforma, PP.physics.type.STATIC);
+    PP.physics.add_collider(s, rosa, piattaforma);
+    return piattaforma;
+}
+
+function crea_scale(s) {
+    for (const dati of SCALE) {
+        crea_scala(s, dati);
+    }
+}
+
+function crea_scala(s, dati) {
+    let scala = PP.shapes.rectangle_add(s,
+        dati.x, dati.y_alto + dati.a / 2,
+        dati.l, dati.a, COLORE_SCALA, TRASPARENZA_SCALA);
+    PP.physics.add(s, scala, PP.physics.type.STATIC);
+    PP.physics.add_overlap_f(s, rosa, scala, tocca_scala);
+}
+
+function tocca_scala(s, a, b) {
+    sulla_scala = true;
+}
+
+function crea_oggetti(s) {
+    for (let numero = 0; numero < SCELTE.length; numero++) {
+        crea_oggetto(s, SCELTE[numero].a, numero);
+        crea_oggetto(s, SCELTE[numero].b, numero);
+    }
+}
+
+function crea_oggetto(s, dati, numero) {
+    let oggetto = PP.assets.sprite.add(s, ss_oggetti, dati.x, dati.y, 0.5, 0.5);
+
+    let primo_frame = dati.frame * FRAME_PER_OGGETTO;
+    let ultimo_frame = primo_frame + FRAME_PER_OGGETTO - 1;
+    let nome = "oggetto_" + dati.frame;
+    PP.assets.sprite.animation_add(oggetto, nome,
+        primo_frame, ultimo_frame, VELOCITA_ANIMAZIONE_OGGETTO, -1);
+    PP.assets.sprite.animation_play(oggetto, nome);
+
+    oggetto.numero_scelta = numero;
+    PP.physics.add(s, oggetto, PP.physics.type.STATIC);
+    PP.physics.add_collider_f(s, rosa, oggetto, tocca_oggetto);
+}
+
+function tocca_oggetto(s, a, b) {
+    if (rosa_ko) {
+        return;
+    }
+    let numero = b.numero_scelta;
+    if (numero == undefined) {
+        numero = a.numero_scelta;
+    }
+    if (scelte_fatte[numero] == "") {
+        scelte_fatte[numero] = "in_corso";
+        scelta_corrente = numero;
+        PP.scenes.start_overlay("scelta");
+    }
+}
+
+function crea_traguardo(s) {
+    let traguardo = PP.shapes.rectangle_add(s,
+        X_TRAGUARDO, Y_TRAGUARDO,
+        L_TRAGUARDO, A_TRAGUARDO, COLORE_TRAGUARDO, TRASPARENZA_TRAGUARDO);
+    PP.physics.add(s, traguardo, PP.physics.type.STATIC);
+    PP.physics.add_overlap_f(s, rosa, traguardo, tocca_traguardo);
+}
+
+function tocca_traguardo(s, a, b) {
+    if (rosa_ko) {
+        return;
+    }
+    partita_vinta = scelte_tutte_corrette();
+    qualcosa_storto = (partita_vinta == false) && tutte_le_scelte_fatte();
+    PP.scenes.start("fine");
+}
+
+//miscellanea2
+
+function inizia_ko(s, uomo, adesso) {
+    rosa_ko = true;
+    rosa.visibility.hidden = false;
+    PP.physics.set_allow_gravity(rosa, true);
+    animazione = "ko";
+    PP.assets.sprite.animation_play(rosa, animazione);
+    uomo.colpisce_fino = adesso + DURATA_KO * 2;
+    PP.timers.add_timer(s, DURATA_KO, fine_partita, false);
+}
+
+function tutte_le_scelte_fatte() {
+    for (let numero = 0; numero < SCELTE.length; numero++) {
+        if (scelte_fatte[numero] != "a" && scelte_fatte[numero] != "b") {
+            return false;
+        }
+    }
+    return true;
+}
+
+function scelte_tutte_corrette() {
+    for (let numero = 0; numero < SCELTE.length; numero++) {
+        if (scelte_fatte[numero] != SCELTE[numero].corretta) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function fine_partita(s, a, b) {
+    partita_vinta = false;
+    qualcosa_storto = false;
+    PP.scenes.start("fine");
+}
+
+//update livello
+
+function update(s) {
+    pattuglia_uomini(s);
+    if (rosa_ko) {
+        return;
+    }
+    if (PP.timers.get_time(s) >= colpita_fino) {
+        salta(s);
+        cammina(s);
+        arrampica(s);
+    }
+    anima_rosa(s);
+    aggiorna_invulnerabilita(s);
 }
 
 function pattuglia_uomini(s) {
@@ -356,192 +593,6 @@ function pattuglia_uomo(s, uomo) {
     }
 }
 
-function anima_uomo(uomo, adesso) {
-    let nuova = "cammina";
-    if (adesso < uomo.colpisce_fino) {
-        nuova = "colpisce";
-    } else if (uomo.fermo_fino > 0) {
-        nuova = "fermo";
-    }
-
-    if (nuova != uomo.animazione) {
-        uomo.animazione = nuova;
-        PP.assets.sprite.animation_play(uomo, nuova);
-    }
-}
-
-function ferma_uomo(uomo, adesso) {
-    let durata = FERMATA_MIN + Math.random() * (FERMATA_MAX - FERMATA_MIN);
-    uomo.fermo_fino = adesso + durata;
-    PP.physics.set_velocity_x(uomo, 0);
-}
-
-function colpita(s, a, b) {
-    let adesso = PP.timers.get_time(s);
-    if (rosa_ko || adesso < invulnerabile_fino) {
-        return;
-    }
-
-    let uomo = b;
-    if (uomo.x_min == undefined) {
-        uomo = a;
-    }
-
-    colpi_subiti = colpi_subiti + 1;
-    ferma_rosa();
-    PP.physics.set_velocity_x(uomo, 0);
-
-    if (colpi_subiti >= COLPI_MAX) {
-        inizia_ko(s, uomo, adesso);
-    } else {
-        invulnerabile_fino = adesso + INVULNERABILITA;
-        colpita_fino = adesso + DURATA_COLPITA;
-        uomo.colpisce_fino = adesso + DURATA_COLPITA;
-    }
-}
-
-function ferma_rosa() {
-    PP.physics.set_velocity_x(rosa, 0);
-    if (in_scala) {
-        PP.physics.set_velocity_y(rosa, 0);
-    }
-}
-
-function inizia_ko(s, uomo, adesso) {
-    rosa_ko = true;
-    rosa.visibility.hidden = false;
-    PP.physics.set_allow_gravity(rosa, true);
-    animazione = "ko";
-    PP.assets.sprite.animation_play(rosa, animazione);
-    uomo.colpisce_fino = adesso + DURATA_KO * 2;
-    PP.timers.add_timer(s, DURATA_KO, fine_partita, false);
-}
-
-function aggiorna_invulnerabilita(s) {
-    let adesso = PP.timers.get_time(s);
-    if (adesso < invulnerabile_fino) {
-        rosa.visibility.hidden = (Math.floor(adesso / 100) % 2 == 0);
-    } else {
-        rosa.visibility.hidden = false;
-    }
-}
-
-function crea_piattaforme(s) {
-    for (const p of PIATTAFORME) {
-        crea_piattaforma(s, p);
-    }
-}
-
-function crea_piattaforma(s, p) {
-    let piattaforma = PP.shapes.rectangle_add(s,
-        p.x, p.y, p.l, p.a, p.colore, 1);
-    PP.physics.add(s, piattaforma, PP.physics.type.STATIC);
-    PP.physics.add_collider(s, rosa, piattaforma);
-}
-
-function crea_scale(s) {
-    for (const dati of SCALE) {
-        crea_scala(s, dati);
-    }
-}
-
-function crea_scala(s, dati) {
-    let scala = PP.shapes.rectangle_add(s,
-        dati.x, dati.y_alto + dati.a / 2,
-        dati.l, dati.a, COLORE_SCALA, TRASPARENZA_SCALA);
-    PP.physics.add(s, scala, PP.physics.type.STATIC);
-    PP.physics.add_overlap_f(s, rosa, scala, tocca_scala);
-}
-
-function tocca_scala(s, a, b) {
-    sulla_scala = true;
-}
-
-function crea_traguardo(s) {
-    let traguardo = PP.shapes.rectangle_add(s,
-        X_TRAGUARDO, Y_TRAGUARDO,
-        L_TRAGUARDO, A_TRAGUARDO, COLORE_TRAGUARDO, TRASPARENZA_TRAGUARDO);
-    PP.physics.add(s, traguardo, PP.physics.type.STATIC);
-    PP.physics.add_overlap_f(s, rosa, traguardo, tocca_traguardo);
-}
-
-function tocca_traguardo(s, a, b) {
-    if (rosa_ko) {
-        return;
-    }
-    partita_vinta = scelte_tutte_corrette();
-    qualcosa_storto = (partita_vinta == false) && tutte_le_scelte_fatte();
-    PP.scenes.start("fine");
-}
-
-function tutte_le_scelte_fatte() {
-    for (let numero = 0; numero < SCELTE.length; numero++) {
-        if (scelte_fatte[numero] != "a" && scelte_fatte[numero] != "b") {
-            return false;
-        }
-    }
-    return true;
-}
-
-function scelte_tutte_corrette() {
-    for (let numero = 0; numero < SCELTE.length; numero++) {
-        if (scelte_fatte[numero] != SCELTE[numero].corretta) {
-            return false;
-        }
-    }
-    return true;
-}
-
-function crea_rosa_scala(s) {
-    rosa_scala = PP.assets.sprite.add(s, spritesheet_rosa_scala,
-        X_ROSA, Y_TERRENO, 0.5, 1);
-    PP.assets.sprite.animation_add(rosa_scala,
-        NOME_ANIMAZIONE_SCALA, 0, 3, FPS_SCALA, -1);
-    rosa_scala.visibility.hidden = true;
-    animazione_scala_attiva = false;
-}
-
-function aggiorna_rosa_scala(s) {
-    rosa_scala.geometry.x = rosa.geometry.x;
-    rosa_scala.geometry.y = rosa.geometry.y + A_ROSA / 2;
-    rosa.visibility.hidden = in_scala;
-    rosa_scala.visibility.hidden = (in_scala == false);
-
-    let si_muove = in_scala
-        && (PP.interactive.kb.is_key_down(s, TASTO_SU)
-        || PP.interactive.kb.is_key_down(s, TASTO_GIU));
-
-    if (si_muove && animazione_scala_attiva == false) {
-        PP.assets.sprite.animation_play(rosa_scala, NOME_ANIMAZIONE_SCALA);
-        animazione_scala_attiva = true;
-    } else if (si_muove == false && animazione_scala_attiva) {
-        PP.assets.sprite.animation_stop(rosa_scala);
-        animazione_scala_attiva = false;
-    }
-}
-
-function fine_partita(s, a, b) {
-    partita_vinta = false;
-    qualcosa_storto = false;
-    PP.scenes.start("fine");
-}
-
-
-function update(s) {
-    pattuglia_uomini(s);
-    if (rosa_ko) {
-        return;
-    }
-    if (PP.timers.get_time(s) >= colpita_fino) {
-        salta(s);
-        cammina(s);
-        arrampica(s);
-    }
-    anima_rosa(s);
-    aggiorna_invulnerabilita(s);
-}
-
-
 function salta(s) {
     if (PP.interactive.kb.is_key_just_down(s, TASTO_SALTO)
         && PP.physics.is_on_ground(rosa)) {
@@ -560,31 +611,6 @@ function cammina(s) {
         PP.physics.set_velocity_x(rosa, 0);
     }
 }
-
-function anima_rosa(s) {
-    let adesso = PP.timers.get_time(s);
-    let nuova = "fermo";
-    if (adesso < colpita_fino) {
-        nuova = "colpita";
-    } else if (in_scala) {
-        nuova = "scala_ferma";
-        if (PP.interactive.kb.is_key_down(s, TASTO_SU)
-            || PP.interactive.kb.is_key_down(s, TASTO_GIU)) {
-            nuova = "scala";
-        }
-    } else if (PP.physics.is_on_ground(rosa) == false) {
-        nuova = "salto";
-    } else if (PP.physics.get_velocity_x(rosa) != 0) {
-        nuova = "cammina";
-    }
-
-    if (nuova != animazione) {
-        animazione = nuova;
-        PP.assets.sprite.animation_play(rosa, animazione);
-    }
-}
-
-
 
 function arrampica(s) {
     if (sulla_scala == false) {
@@ -614,6 +640,39 @@ function muovi_su_scala(s) {
     }
 }
 
+function anima_rosa(s) {
+    let adesso = PP.timers.get_time(s);
+    let nuova = "fermo";
+    if (adesso < colpita_fino) {
+        nuova = "colpita";
+    } else if (in_scala) {
+        nuova = "scala_ferma";
+        if (PP.interactive.kb.is_key_down(s, TASTO_SU)
+            || PP.interactive.kb.is_key_down(s, TASTO_GIU)) {
+            nuova = "scala";
+        }
+    } else if (PP.physics.is_on_ground(rosa) == false) {
+        nuova = "salto";
+    } else if (PP.physics.get_velocity_x(rosa) != 0) {
+        nuova = "cammina";
+    }
+
+    if (nuova != animazione) {
+        animazione = nuova;
+        PP.assets.sprite.animation_play(rosa, animazione);
+    }
+}
+
+function aggiorna_invulnerabilita(s) {
+    let adesso = PP.timers.get_time(s);
+    if (adesso < invulnerabile_fino) {
+        rosa.visibility.hidden = (Math.floor(adesso / 100) % 2 == 0);
+    } else {
+        rosa.visibility.hidden = false;
+    }
+}
+
+//destroy livello
 
 function destroy(s) {}
 

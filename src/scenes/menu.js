@@ -7,9 +7,11 @@ const A_BOTTONE_MENU = 90;
 const X_TITOLO_MENU = 640;
 const Y_TITOLO_MENU = 180;
 const X_GIOCA_MENU = 1000;
-const Y_GIOCA_MENU = 410;
+const Y_GIOCA_MENU = 500;
 const X_STORIA_MENU = 1000;
-const Y_STORIA_MENU = 500;
+const Y_STORIA_MENU = 410;
+const X_CREDITI_MENU = 1000;
+const Y_CREDITI_MENU = 590;
 const COLORE_BOTTONE_MENU = "0x000000";
 const TRASPARENZA_BOTTONE_MENU = 0;
 const COLORE_TESTO_BOTTONE_MENU = "0x000000";
@@ -27,6 +29,7 @@ function create_menu(s) {
     crea_titolo_menu(s);
     crea_bottone_menu(s, "Gioca", X_GIOCA_MENU, Y_GIOCA_MENU, vai_a_gioco);
     crea_bottone_menu(s, "Storia", X_STORIA_MENU, Y_STORIA_MENU, vai_a_storia);
+    crea_bottone_menu(s, "Crediti", X_CREDITI_MENU, Y_CREDITI_MENU, vai_a_crediti);
 }
 
 function crea_titolo_menu(s) {
@@ -57,6 +60,10 @@ function vai_a_gioco(s) {
 
 function vai_a_storia(s) {
     PP.scenes.start("storia");
+}
+
+function vai_a_crediti(s) {
+    PP.scenes.start("crediti");
 }
 
 function update_menu(s) {}
