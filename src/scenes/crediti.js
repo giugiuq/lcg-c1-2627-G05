@@ -1,4 +1,4 @@
-const PERCORSO_SFONDO_CREDITI = "assets/images/sfondo_crediti.png";
+const PERCORSO_SFONDO_CREDITI = "assets/images/crediti_a_1.png";
 
 let immagine_sfondo_crediti;
 

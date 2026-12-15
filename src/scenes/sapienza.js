@@ -1,5 +1,7 @@
-const L_LIVELLO = 10650;
-const A_LIVELLO = 2370;
+import { LARGHEZZA, ALTEZZA } from "../costanti.js";
+const L_LIVELLO = 9608;
+const A_LIVELLO = 2128;
+const PERCORSO_CORNICE = "assets/images/cornice.png";
 const TERRA = "0xB96E54";
 const VIOLA = "0x800080";
 const ROSSO = "0xE44A4A";
@@ -10,11 +12,27 @@ const Y_TERRENO = A_LIVELLO - A_TERRENO;
 const X_ROSA = 200;
 const A_TRAGUARDO = 400;
 const L_TRAGUARDO = 100;
-const X_TRAGUARDO = 10200;
+const X_TRAGUARDO = 9400;
 const Y_TRAGUARDO = Y_TERRENO - A_TRAGUARDO / 2;
 const COLORE_TRAGUARDO = "0x00C853";
 const TRASPARENZA_TRAGUARDO = 0.4;
 const TRASPARENZA_TERRENO = 0; 
+
+const TESTO_BOTTONE_FINALE = "Scopri il risultato";
+const X_BOTTONE_FINALE = LARGHEZZA / 2;
+const Y_BOTTONE_FINALE = ALTEZZA - 100;
+const L_BOTTONE_FINALE = 440;
+const A_BOTTONE_FINALE = 100;
+const COLORE_BOTTONE_FINALE = "0x00C853";
+const COLORE_TESTO_BOTTONE_FINALE = "0xFFFFFF";
+const DIMENSIONE_TESTO_BOTTONE_FINALE = 36;
+const TOLLERANZA_TRAGUARDO = 100;
+const DURATA_ANIMAZIONE_FINALE = 2000;
+const PERCORSO_ANIMAZIONE_FINALE = "assets/images/animazione_sprite_finale.png";
+const L_FRAME_ANIMAZIONE_FINALE = 118;
+const A_FRAME_ANIMAZIONE_FINALE = 130;
+const N_FRAME_ANIMAZIONE_FINALE = 2;
+const FPS_ANIMAZIONE_FINALE = 4;
 
 const PERCORSO_LUNGHE = "assets/images/piattaforme_lunghe.png";
 const L_LUNGHE = 224;
@@ -37,8 +55,8 @@ const MURO_2 = 1;
 const A_ASSE_TAVOLO = 10;
 
 const SCALE = [
-    { x: 2975, y_alto: Y_TERRENO - 1119, l: 80, a: 1119 },
-    { x: 2700, y_alto: Y_TERRENO - 1430,  l: 100, a: 280 },
+    { x: 2970, y_alto: Y_TERRENO - 1050, l: 80, a: 1050 },
+    { x: 2702, y_alto: Y_TERRENO - 1350, l: 80, a: 325 },
 ];
 
 const COLORE_SCALA = "0xFFD700";
@@ -46,60 +64,62 @@ const TRASPARENZA_SCALA = 0;
 const VEL_SCALA = 300;
 const TASTO_SU = PP.key_codes.UP;
 const TASTO_GIU = PP.key_codes.DOWN;
-const PERCORSO_SFONDO = "assets/images/Mappa_LCG.png"; 
+const PERCORSO_SFONDO = "assets/images/Mappa_definitiva.png"; 
+const TRASPARENZA_PAVIMENTI = 0;
 
 const PIATTAFORME_LUNGHE = [
-    { x: 1147, y: Y_TERRENO - 150, frame: 0 },
-    { x: 1960, y: Y_TERRENO - 150, frame: 0 },
-    { x: 2415, y: Y_TERRENO - 150, frame: 0 },
-    { x: 3580, y: Y_TERRENO - 210, frame: 0 },
-    { x: 4460, y: Y_TERRENO - 290, frame: 1 },
-    { x: 6240, y: Y_TERRENO - 445, frame: 0 },
-    { x: 2345, y: Y_TERRENO - 710, frame: 0 },
-    { x: 2845, y: Y_TERRENO - 995, frame: 0 },
-    { x: 2700, y: Y_TERRENO - 1125, frame: 0 },
-    { x: 2170, y: Y_TERRENO - 1130, frame: 0 },
-    { x: 1180, y: Y_TERRENO - 995, frame: 0 },
+    { x: 1140, y: Y_TERRENO - 141,  frame: 0 },
+    { x: 1502, y: Y_TERRENO - 240,  frame: 0 },
+    { x: 1814, y: Y_TERRENO - 946,  frame: 0 },
+    { x: 1854, y: Y_TERRENO - 141,  frame: 0 },
+    { x: 2301, y: Y_TERRENO - 141,  frame: 0 },
+    { x: 2786, y: Y_TERRENO - 1023, frame: 0 },
 ];
 
 const PIATTAFORME_CORTE = [
-    { x: 1445, y: Y_TERRENO - 295, frame: 0 },
-    { x: 2800, y: Y_TERRENO - 295, frame: 0 },
-    { x: 4135, y: Y_TERRENO - 140, frame: 1 },
-    { x: 4790, y: Y_TERRENO - 425, frame: 1 },
-    { x: 5900, y: Y_TERRENO - 295, frame: 2 },
-    { x: 6195, y: Y_TERRENO - 150, frame: 2 },
-    { x: 6740, y: Y_TERRENO - 295, frame: 0 },
-    { x: 6970, y: Y_TERRENO - 150, frame: 0 },
-    { x: 6520, y: Y_TERRENO - 565, frame: 0 },
-    { x: 7710, y: Y_TERRENO - 150, frame: 0 },
-    { x: 7785, y: Y_TERRENO - 395, frame: 0 },
-    { x: 9000, y: Y_TERRENO - 275, frame: 0 },
-    { x: 9385, y: Y_TERRENO - 570, frame: 0 },
-    { x: 9560, y: Y_TERRENO - 150, frame: 0 },
-    { x: 10125, y: Y_TERRENO - 295, frame: 1 },
-    { x: 1820, y: Y_TERRENO - 565, frame: 0 },
-    { x: 1045, y: Y_TERRENO - 575, frame: 0 },
-    { x: 910, y: Y_TERRENO - 700, frame: 0 },
-    { x: 1640, y: Y_TERRENO - 700, frame: 0 },
-    { x: 2595, y: Y_TERRENO - 570, frame: 0 },
-    { x: 3010, y: Y_TERRENO - 710, frame: 0 },
+    // marroni
+    { x: 1568, y: Y_TERRENO - 852, frame: 0 },
+    { x: 1596, y: Y_TERRENO - 482, frame: 0 },
+    { x: 2575, y: Y_TERRENO - 241, frame: 0 },
+    { x: 2512, y: Y_TERRENO - 918,  frame: 0 },
+    // grigie
+    { x: 3713, y: Y_TERRENO - 141, frame: 1 },
+    { x: 3987, y: Y_TERRENO - 251, frame: 1 },
+    { x: 4294, y: Y_TERRENO - 181, frame: 1 },
+    { x: 6673, y: Y_TERRENO - 137, frame: 1 },
+    { x: 6842, y: Y_TERRENO - 220, frame: 1 },
+    { x: 7474, y: Y_TERRENO - 137, frame: 1 },
+    { x: 7659, y: Y_TERRENO - 220, frame: 1 },
+    // tavolini
+    { x: 4896, y: Y_TERRENO - 127, frame: 2 },
+    { x: 5097, y: Y_TERRENO - 170, frame: 2 },
+    { x: 5297, y: Y_TERRENO - 220, frame: 2 },
+    { x: 5896, y: Y_TERRENO - 127, frame: 2 },
+    { x: 8494, y: Y_TERRENO - 188, frame: 2 },
+    { x: 8598, y: Y_TERRENO - 304, frame: 2 },
+    { x: 8702, y: Y_TERRENO - 129, frame: 2 },
 ];
 
 const MURI = [
-    { x: 5000, y: Y_TERRENO - A_MURI / 2, frame: 0 },
+    { x: 886,  y: Y_TERRENO - A_MURI / 2, frame: 0 },
+    { x: 2569, y: Y_TERRENO - A_MURI / 2, frame: 0 },
+    { x: 5997, y: Y_TERRENO - A_MURI / 2, frame: 0 },
 ];
 
 const PAVIMENTI = [
-    // pavimenti
-    { x: 980, y: Y_TERRENO - 385, l: 940, a: 18, colore: TERRA },
-    { x: 2090, y: Y_TERRENO - 385, l: 710, a: 18, colore: TERRA },
-    { x: 2743, y: Y_TERRENO - 385, l: 320, a: 18, colore: TERRA },
-    { x: 3045, y: Y_TERRENO - 776, l: 360, a: 18, colore: TERRA },
-    { x: 2285, y: Y_TERRENO - 776, l: 900, a: 18, colore: TERRA },
-    { x: 1460, y: Y_TERRENO - 776, l: 300, a: 18, colore: TERRA },
-    { x: 1050, y: Y_TERRENO - 776, l: 280, a: 18, colore: TERRA },
-    { x: 2760, y: Y_TERRENO - 1420, l: 430, a: 18, colore: TERRA },
+    { x: 975,  y: Y_TERRENO - 385, l: 930, a: 16 },
+    { x: 2092, y: Y_TERRENO - 385, l: 692, a: 16 },
+    { x: 2749, y: Y_TERRENO - 385, l: 322, a: 16 },
+    { x: 772,  y: Y_TERRENO - 776, l: 549, a: 16 },
+    { x: 1337, y: Y_TERRENO - 776, l: 252, a: 16 },
+    { x: 2048, y: Y_TERRENO - 776, l: 775, a: 16 },
+    { x: 2748, y: Y_TERRENO - 776, l: 324, a: 16 },
+    { x: 2424, y: Y_TERRENO - 1326, l: 423, a: 16 },
+    { x: 2868, y: Y_TERRENO - 1326, l: 186, a: 16 },
+    { x: 5165, y: Y_TERRENO - 518, l: 630, a: 12 },
+    { x: 5895, y: Y_TERRENO - 518, l: 510, a: 12 },
+    { x: 8798, y: Y_TERRENO - 385, l: 272, a: 16 },
+    { x: 9165, y: Y_TERRENO - 385, l: 132, a: 16 },
 ];
 
 const PERCORSO_OGGETTI = "assets/images/oggetti_spritesheet.png";
@@ -111,28 +131,28 @@ const VELOCITA_ANIMAZIONE_OGGETTO = 4;
 export const SCELTE = [
     { testo: "E pensare che molte persone lo consumano, rovinandosi i polmoni!",
         corretta: "a",
-      a: { nome: "Tabacco", x: 850, y: Y_TERRENO - 892, frame: 0 },
-      b: { nome: "Incenso", x: 885, y: Y_TERRENO - 892, frame:1 } },
+      a: { nome: "Tabacco", x: 1925, y: Y_TERRENO - 1025, frame: 0 },
+      b: { nome: "Incenso", x: 1965, y: Y_TERRENO - 1025, frame: 1 } },
     { testo: "E’ un ingrediente che amo aggiungere nei dolci. ",
         corretta: "b",
-        a: { nome: "Curcuma", x: 2050, y: Y_TERRENO - 65, frame: 2 },
-        b: { nome: "Cannella", x: 2085, y: Y_TERRENO - 65, frame: 3 } },
+      a: { nome: "Curcuma", x: 2100, y: Y_TERRENO - 408, frame: 2 },
+      b: { nome: "Cannella", x: 2140, y: Y_TERRENO - 408, frame: 3 } },
     { testo: "Il laboratorio dovrà aver pagato tanto per avere scorte di questa...",
         corretta: "a",
-      a: { nome: "Vaniglia", x: 4000, y: Y_TERRENO - 40, frame: 4 },
-      b: { nome: "Mandorla", x: 4100, y: Y_TERRENO - 40, frame: 5 } },
+      a: { nome: "Vaniglia", x: 3910, y: Y_TERRENO - 309, frame: 4 },
+      b: { nome: "Mandorla", x: 3950, y: Y_TERRENO - 309, frame: 5 } },
     { testo: "Una volta raffinato diventa proprio dolce!",
         corretta: "b",
-      a: { nome: "Caffè", x: 5000, y: Y_TERRENO - 40, frame: 6 },
-      b: { nome: "Cacao", x: 5100, y: Y_TERRENO - 40, frame: 7 } },
+      a: { nome: "Caffè", x: 5300, y: Y_TERRENO - 539, frame: 6 },
+      b: { nome: "Cacao", x: 5340, y: Y_TERRENO - 539, frame: 7 } },
     { testo: "Che sapore esotico!",
         corretta: "a",
-      a: { nome: "Datteri", x: 7500, y: Y_TERRENO - 40, frame: 8 },
-      b: { nome: "Miele", x: 7600, y: Y_TERRENO - 40, frame: 9 } },
+      a: { nome: "Datteri", x: 7765, y: Y_TERRENO - 419, frame: 8 },
+      b: { nome: "Miele", x: 7805, y: Y_TERRENO - 419, frame: 9 } },
     { testo: "Il calore di questo aroma è indescrivibile.",
         corretta: "b",
-      a: { nome: "Patchouli", x: 9000, y: Y_TERRENO - 40, frame: 10 },
-      b: { nome: "Fava tonka", x: 9100, y: Y_TERRENO - 40, frame: 11 } },
+      a: { nome: "Patchouli", x: 8780, y: Y_TERRENO - 408, frame: 10 },
+      b: { nome: "Fava tonka", x: 8820, y: Y_TERRENO - 408, frame: 11 } },
 ];
 
 const X_UOMO_MIN = 950;
@@ -162,7 +182,7 @@ const UOMINI = [
     { x: 6000, y: Y_UOMO, raggio: 300, tipo: 2 },
 ];
 
-const VEL_SALTO = 1000;
+const VEL_SALTO = 850;
 const TASTO_SALTO = PP.key_codes.SPACE;
 const VEL_CORSA = 350;
 const TASTO_SX = PP.key_codes.LEFT;
@@ -172,15 +192,25 @@ const PERCORSO_ROSA = "assets/images/rosa_spritesheet1.png";
 const L_FRAME_ROSA = 128;
 const A_FRAME_ROSA = 144;
 const L_HITBOX_ROSA = 90;
-const A_HITBOX_ROSA = 120;
+const A_HITBOX_ROSA = 125;
 const X_HITBOX_ROSA = (L_FRAME_ROSA - L_HITBOX_ROSA) / 2;
 const Y_HITBOX_ROSA = A_FRAME_ROSA - A_HITBOX_ROSA;
 
-const PERCORSO_CUORI = "assets/images/cuori.png";
-const L_FRAME_CUORI = 98;
-const A_FRAME_CUORI = 30;
-const X_CUORI = 30;
-const Y_CUORI = 30;
+const PERCORSO_CUORI = "assets/images/morale_sprite.png";
+const L_FRAME_CUORI = 294;
+const A_FRAME_CUORI = 84;
+const X_CUORI = 15;
+const Y_CUORI = 15;
+
+const PERCORSO_DIALOGHI = "assets/images/dialoghi.png";
+const L_FRAME_DIALOGO = 479;
+const A_FRAME_DIALOGO = 94;
+const N_FRAME_DIALOGHI = 18;
+const OPZIONI_PER_TIPO = 3;
+const FRAME_PER_OPZIONE = 2;
+const FRAME_DIALOGHI_PER_TIPO = OPZIONI_PER_TIPO * FRAME_PER_OPZIONE;
+const DURATA_DIALOGO = 3000;
+const Y_DIALOGO_SOPRA_UOMO = A_FRAME_UOMO / 2 + 10;
 
 let terreno;
 let rosa;
@@ -206,11 +236,19 @@ let ss_muri;
 let ss_cuori;
 let cuori;
 let ss_oggetti;
+let bottone_finale;
+let testo_bottone_finale;
+let ss_animazione_finale;
+let traguardo_toccato_fino;
+let finale_in_corso;
+let ss_dialoghi;
+let immagine_cornice;
 
 //preload livello
 
 function preload(s) {
     immagine_sfondo = PP.assets.image.load(s, PERCORSO_SFONDO);
+    immagine_cornice = PP.assets.image.load(s, PERCORSO_CORNICE);
     ss_rosa = PP.assets.sprite.load_spritesheet(s,
         PERCORSO_ROSA, L_FRAME_ROSA, A_FRAME_ROSA);
     ss_uomini = PP.assets.sprite.load_spritesheet(s,
@@ -220,6 +258,10 @@ function preload(s) {
     ss_muri = PP.assets.sprite.load_spritesheet(s, PERCORSO_MURI, L_MURI, A_MURI);
     ss_cuori = PP.assets.sprite.load_spritesheet(s,
     PERCORSO_CUORI, L_FRAME_CUORI, A_FRAME_CUORI);
+    ss_animazione_finale = PP.assets.sprite.load_spritesheet(s,
+    PERCORSO_ANIMAZIONE_FINALE, L_FRAME_ANIMAZIONE_FINALE, A_FRAME_ANIMAZIONE_FINALE);
+    ss_dialoghi = PP.assets.sprite.load_spritesheet(s,
+    PERCORSO_DIALOGHI, L_FRAME_DIALOGO, A_FRAME_DIALOGO);
     ss_oggetti = PP.assets.sprite.load_spritesheet(s,
     PERCORSO_OGGETTI, L_FRAME_OGGETTO, A_FRAME_OGGETTO);
 }
@@ -233,8 +275,11 @@ function create(s) {
     invulnerabile_fino = 0;
     colpita_fino = 0;
     rosa_ko = false;
+    traguardo_toccato_fino = 0;
+    finale_in_corso = false;
     azzera_scelte();
     crea_sfondo(s);
+    crea_cornice(s);
     crea_terreno(s);
     crea_rosa(s);
     crea_uomini(s);
@@ -244,7 +289,9 @@ function create(s) {
     crea_scale(s);
     crea_oggetti(s);
     crea_traguardo(s);
+    crea_dialoghi(s);
     crea_cuori(s);
+    crea_bottone_finale(s);
 }
 
 //miscellanea1
@@ -254,6 +301,68 @@ function azzera_scelte() {
     for (const scelta of SCELTE) {
         scelte_fatte.push("");
     }
+}
+
+function crea_bottone_finale(s) {
+    bottone_finale = PP.shapes.rectangle_add(s,
+        X_BOTTONE_FINALE, Y_BOTTONE_FINALE,
+        L_BOTTONE_FINALE, A_BOTTONE_FINALE, COLORE_BOTTONE_FINALE, 1);
+    bottone_finale.tile_geometry.scroll_factor_x = 0;
+    bottone_finale.tile_geometry.scroll_factor_y = 0;
+    PP.interactive.mouse.add(bottone_finale, "pointerdown", premi_bottone_finale);
+
+    testo_bottone_finale = PP.shapes.text_styled_add(s,
+        X_BOTTONE_FINALE, Y_BOTTONE_FINALE, TESTO_BOTTONE_FINALE,
+        DIMENSIONE_TESTO_BOTTONE_FINALE, "Arial", "bold",
+        COLORE_TESTO_BOTTONE_FINALE, null, 0.5, 0.5);
+    testo_bottone_finale.tile_geometry.scroll_factor_x = 0;
+    testo_bottone_finale.tile_geometry.scroll_factor_y = 0;
+
+    bottone_finale.visibility.hidden = true;
+    testo_bottone_finale.visibility.hidden = true;
+}
+
+function crea_cornice(s) {
+    let cornice = PP.assets.image.add(s, immagine_cornice, 0, 0, 0, 0);
+    cornice.tile_geometry.scroll_factor_x = 0;
+    cornice.tile_geometry.scroll_factor_y = 0;
+}
+
+function aggiorna_bottone_finale(s) {
+    let sul_traguardo = PP.timers.get_time(s) < traguardo_toccato_fino;
+    let visibile = sul_traguardo && finale_in_corso == false;
+    bottone_finale.visibility.hidden = (visibile == false);
+    testo_bottone_finale.visibility.hidden = (visibile == false);
+}
+
+function premi_bottone_finale(s) {
+    if (finale_in_corso) {
+        return;
+    }
+    finale_in_corso = true;
+    partita_vinta = scelte_tutte_corrette();
+    qualcosa_storto = (partita_vinta == false) && tutte_le_scelte_fatte();
+    ferma_rosa();
+    PP.physics.set_velocity_y(rosa, 0);
+    PP.physics.set_allow_gravity(rosa, false);
+    avvia_animazione_finale(s);
+    rosa.visibility.hidden = true;
+    PP.timers.add_timer(s, DURATA_ANIMAZIONE_FINALE, vai_al_risultato, false);
+}
+
+function avvia_animazione_finale(s) {
+    let x = rosa.geometry.x;
+    let y_piedi = rosa.geometry.y + A_FRAME_ROSA / 2;
+    let animazione_finale = PP.assets.sprite.add(s, ss_animazione_finale,
+        x, y_piedi, 0.5, 1);
+    animazione_finale.geometry.flip_x = rosa.geometry.flip_x;
+    PP.assets.sprite.animation_add(animazione_finale, "animazione_finale",
+        0, N_FRAME_ANIMAZIONE_FINALE - 1, FPS_ANIMAZIONE_FINALE, -1);
+    PP.assets.sprite.animation_play(animazione_finale, "animazione_finale");
+}
+
+function vai_al_risultato(s) {
+    PP.scenes.start("fine");
 }
 
 function crea_sfondo(s) {
@@ -303,9 +412,9 @@ function crea_rosa(s) {
 
 function colpita(s, a, b) {
     let adesso = PP.timers.get_time(s);
-    if (rosa_ko || adesso < invulnerabile_fino) {
-        return;
-    }
+    if (rosa_ko || finale_in_corso || adesso < invulnerabile_fino) {
+    return;
+}
 
     let uomo = b;
     if (uomo.x_min == undefined) {
@@ -316,6 +425,7 @@ function colpita(s, a, b) {
     aggiorna_cuori();
     ferma_rosa();
     PP.physics.set_velocity_x(uomo, 0);
+    mostra_dialogo(uomo, adesso);
 
     if (colpi_subiti >= COLPI_MAX) {
         inizia_ko(s, uomo, adesso);
@@ -354,6 +464,7 @@ function crea_uomo(s, dati) {
     uomo.fermo_fino = 0;
     uomo.colpisce_fino = 0;
     uomo.animazione = "";
+    uomo.tipo = dati.tipo;
     PP.physics.add(s, uomo, PP.physics.type.DYNAMIC);
     PP.physics.set_allow_gravity(uomo, false);
     PP.physics.set_collision_rectangle(uomo,
@@ -386,6 +497,55 @@ function ferma_uomo(uomo, adesso) {
     PP.physics.set_velocity_x(uomo, 0);
 }
 
+//dialogo
+
+function crea_dialoghi(s) {
+    for (const uomo of uomini) {
+        uomo.dialogo = PP.assets.sprite.add(s, ss_dialoghi,
+            uomo.geometry.x, uomo.geometry.y, 0.5, 1);
+        for (let frame = 0; frame < N_FRAME_DIALOGHI; frame++) {
+            PP.assets.sprite.animation_add_list(uomo.dialogo,
+                "dialogo_" + frame, [frame], 1, 0);
+        }
+        uomo.dialogo_fino = 0;
+        uomo.opzione_dialogo = 0;
+        uomo.dialogo_frame = -1;
+        uomo.dialogo.visibility.hidden = true;
+    }
+}
+
+function mostra_dialogo(uomo, adesso) {
+    uomo.opzione_dialogo = Math.floor(Math.random() * OPZIONI_PER_TIPO);
+    uomo.dialogo_fino = adesso + DURATA_DIALOGO;
+    uomo.dialogo_frame = -1;
+}
+
+function aggiorna_dialoghi(s) {
+    let adesso = PP.timers.get_time(s);
+    for (const uomo of uomini) {
+        let visibile = adesso < uomo.dialogo_fino;
+        uomo.dialogo.visibility.hidden = (visibile == false);
+        uomo.dialogo.geometry.x = uomo.geometry.x;
+        uomo.dialogo.geometry.y = uomo.geometry.y - Y_DIALOGO_SOPRA_UOMO;
+        if (visibile) {
+            scegli_frame_dialogo(uomo);
+        }
+    }
+}
+
+function scegli_frame_dialogo(uomo) {
+    let lato = 0;
+    if (rosa.geometry.x > uomo.geometry.x) {
+        lato = 1;
+    }
+    let frame = uomo.tipo * FRAME_DIALOGHI_PER_TIPO
+        + uomo.opzione_dialogo * FRAME_PER_OPZIONE + lato;
+    if (frame != uomo.dialogo_frame) {
+        uomo.dialogo_frame = frame;
+        PP.assets.sprite.animation_play(uomo.dialogo, "dialogo_" + frame);
+    }
+}
+
 //camera, piattaforme, scale, oggetti, traguardo
 
 function crea_camera(s) {
@@ -393,6 +553,7 @@ function crea_camera(s) {
     PP.camera.set_bounds(s, 0, 0, L_LIVELLO, A_LIVELLO);
     PP.camera.start_follow(s, rosa, -ANTICIPO_CAMERA, 0);
 }
+
 
 function crea_pavimenti(s) {
     for (const p of PAVIMENTI) {
@@ -402,7 +563,7 @@ function crea_pavimenti(s) {
 
 function crea_pavimento(s, p) {
     let piattaforma = PP.shapes.rectangle_add(s,
-        p.x, p.y, p.l, p.a, p.colore, 1);
+        p.x, p.y, p.l, p.a, TERRA, TRASPARENZA_PAVIMENTI);
     PP.physics.add(s, piattaforma, PP.physics.type.STATIC);
     PP.physics.add_collider(s, rosa, piattaforma);
 }
@@ -421,6 +582,8 @@ function crea_piattaforme(s) {
         crea_piattaforma(s, ss_muri, "muro", p);
     }
 }
+
+
 
 function crea_piattaforma(s, foglio, nome_foglio, p) {
     let piattaforma = PP.assets.sprite.add(s, foglio, p.x, p.y, 0.5, 0.5);
@@ -471,7 +634,7 @@ function crea_oggetto(s, dati, numero) {
 
     oggetto.numero_scelta = numero;
     PP.physics.add(s, oggetto, PP.physics.type.STATIC);
-    PP.physics.add_collider_f(s, rosa, oggetto, tocca_oggetto);
+PP.physics.add_overlap_f(s, rosa, oggetto, tocca_oggetto);
 }
 
 function tocca_oggetto(s, a, b) {
@@ -501,9 +664,7 @@ function tocca_traguardo(s, a, b) {
     if (rosa_ko) {
         return;
     }
-    partita_vinta = scelte_tutte_corrette();
-    qualcosa_storto = (partita_vinta == false) && tutte_le_scelte_fatte();
-    PP.scenes.start("fine");
+    traguardo_toccato_fino = PP.timers.get_time(s) + TOLLERANZA_TRAGUARDO;
 }
 
 //miscellanea2
@@ -546,7 +707,9 @@ function fine_partita(s, a, b) {
 
 function update(s) {
     pattuglia_uomini(s);
-    if (rosa_ko) {
+    aggiorna_dialoghi(s);
+    aggiorna_bottone_finale(s);
+    if (rosa_ko || finale_in_corso) {
         return;
     }
     if (PP.timers.get_time(s) >= colpita_fino) {
@@ -671,6 +834,7 @@ function aggiorna_invulnerabilita(s) {
         rosa.visibility.hidden = false;
     }
 }
+
 
 //destroy livello
 

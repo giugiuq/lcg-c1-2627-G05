@@ -1,48 +1,110 @@
 import { LARGHEZZA, ALTEZZA } from "../costanti.js";
-import { SCELTE, scelta_corrente, scelte_fatte } from "./sapienza.js";const COLORE_BOX = "0x000000";
-const TRASPARENZA_BOX = 0.85;
-const COLORE_TESTO = "0xFFFFFF";
-const COLORE_ICONA = "0x800080";
-const A_BOX = 200;
-const MARGINE_BOX = 40;
-const LATO_ICONA = 140;
-const DIMENSIONE_TESTO = 28;
+import { SCELTE, scelta_corrente, scelte_fatte } from "./sapienza.js";
+const PERCORSO_BOX = "assets/images/box_scelta1.png";
+const PERCORSO_ICONA = "assets/images/icon.png";
+const COLORE_TESTO = "0x3B2A1A";
+const DIMENSIONE_TESTO = 22;
+const A_BOX = 186;
+const X_ICONA = 0;
+const MARGINE_BASSO_ICONA = 0;
+const MARGINE_BASSO_BOX = 22;
+const SOVRAPPOSIZIONE_ICONA_BOX = 0;
 const TASTO_SCELTA_A = PP.key_codes.A;
 const TASTO_SCELTA_B = PP.key_codes.B;
 const TESTO_COMANDI = "(premi A oppure B)";
+const PADDING_TESTO = 95;
+const PERCORSO_COPPIE = "assets/images/coppie_scelte.png";
+const L_FRAME_COPPIE = 351;
+const A_FRAME_COPPIE = 176;
+const MARGINE_COPPIE_BOX = 10;
+const DURATA_SCELTA = 10000;
+const DIMENSIONE_TESTO_TIMER = 40;
+const COLORE_TESTO_TIMER = "0xFFFFFF";
+const COLORE_SFONDO_TIMER = "0x000000";
+const MARGINE_TIMER = 10;
+
+let immagine_box;
+let immagine_icona;
+let ss_coppie;
+let testo_timer;
+let tempo_rimasto;
+let scelta_conclusa;
+
+function preload_scelta(s) {
+    immagine_box = PP.assets.image.load(s, PERCORSO_BOX);
+    immagine_icona = PP.assets.image.load(s, PERCORSO_ICONA);
+    ss_coppie = PP.assets.sprite.load_spritesheet(s,
+        PERCORSO_COPPIE, L_FRAME_COPPIE, A_FRAME_COPPIE);
+}
 
 function create_scelta(s) {
     let dati = SCELTE[scelta_corrente];
-    let testo = dati.testo + "\n\nA) " + dati.a.nome
-    + "        B) " + dati.b.nome + "\n\n" + TESTO_COMANDI;
+    let testo = dati.testo + "\n\n" + TESTO_COMANDI;
 
-    let x_box = LARGHEZZA / 2;
-    let y_box = ALTEZZA - MARGINE_BOX - A_BOX / 2;
-    let x_icona = MARGINE_BOX + 20 + LATO_ICONA / 2;
-    let x_testo = x_icona + LATO_ICONA / 2 + 30;
+    let icona = PP.assets.image.add(s, immagine_icona,
+        X_ICONA, ALTEZZA - MARGINE_BASSO_ICONA, 0, 1);
+    let x_box = X_ICONA + icona.geometry.display_width - SOVRAPPOSIZIONE_ICONA_BOX;
+    let y_box_basso = ALTEZZA - MARGINE_BASSO_BOX;
+    let y_centro_box = y_box_basso - A_BOX / 2;
 
-    PP.shapes.rectangle_add(s,
-        x_box, y_box,
-        LARGHEZZA - 2 * MARGINE_BOX, A_BOX, COLORE_BOX, TRASPARENZA_BOX);
-    PP.shapes.rectangle_add(s,
-        x_icona, y_box,
-        LATO_ICONA, LATO_ICONA, COLORE_ICONA, 1);
+    let box = PP.assets.image.add(s, immagine_box, x_box, y_box_basso, 0, 1);
+    crea_coppia(s, x_box, y_box_basso - A_BOX - MARGINE_COPPIE_BOX);
+    testo_timer = PP.shapes.text_styled_add(s,
+        x_box + box.geometry.display_width, y_box_basso - A_BOX - MARGINE_TIMER,
+        " 10 ", DIMENSIONE_TESTO_TIMER, "Arial", "bold",
+        COLORE_TESTO_TIMER, COLORE_SFONDO_TIMER, 1, 1);
+    tempo_rimasto = DURATA_SCELTA;
+    scelta_conclusa = false;
+
+    PP.assets.image.add(s, immagine_box, x_box, y_box_basso, 0, 1);
+    crea_coppia(s, x_box, y_box_basso - A_BOX - MARGINE_COPPIE_BOX);
     PP.shapes.text_styled_add(s,
-        x_testo, y_box, testo,
+        x_box + PADDING_TESTO, y_centro_box, testo,
         DIMENSIONE_TESTO, "Arial", "normal", COLORE_TESTO, null, 0, 0.5);
 }
 
+function crea_coppia(s, x, y_basso) {
+    let coppia = PP.assets.sprite.add(s, ss_coppie, x, y_basso, 0, 1);
+    let nome = "coppia_" + scelta_corrente;
+    PP.assets.sprite.animation_add_list(coppia, nome, [scelta_corrente], 1, 0);
+    PP.assets.sprite.animation_play(coppia, nome);
+}
+
 function update_scelta(s) {
+    if (scelta_conclusa) {
+        return;
+    }
     if (PP.interactive.kb.is_key_just_down(s, TASTO_SCELTA_A)) {
-        scelte_fatte[scelta_corrente] = "a";
-        PP.scenes.stop_overlay();
+        chiudi_scelta("a");
     } else if (PP.interactive.kb.is_key_just_down(s, TASTO_SCELTA_B)) {
-        scelte_fatte[scelta_corrente] = "b";
-        PP.scenes.stop_overlay();
+        chiudi_scelta("b");
+    } else {
+        aggiorna_timer(s);
     }
 }
 
-function preload_scelta(s) {}
+function aggiorna_timer(s) {
+    tempo_rimasto = tempo_rimasto - 1000 / PP.game.get_physics_fps(s);
+    let secondi = Math.max(0, Math.ceil(tempo_rimasto / 1000));
+    PP.shapes.text_change(testo_timer, " " + secondi + " ");
+    if (tempo_rimasto <= 0) {
+        chiudi_scelta(lettera_sbagliata());
+    }
+}
+
+function lettera_sbagliata() {
+    if (SCELTE[scelta_corrente].corretta == "a") {
+        return "b";
+    }
+    return "a";
+}
+
+function chiudi_scelta(lettera) {
+    scelta_conclusa = true;
+    scelte_fatte[scelta_corrente] = lettera;
+    PP.scenes.stop_overlay();
+}
+
 
 function destroy_scelta(s) {}
 
