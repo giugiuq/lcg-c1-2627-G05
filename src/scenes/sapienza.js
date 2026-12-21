@@ -64,7 +64,7 @@ const TRASPARENZA_SCALA = 0;
 const VEL_SCALA = 300;
 const TASTO_SU = PP.key_codes.UP;
 const TASTO_GIU = PP.key_codes.DOWN;
-const PERCORSO_SFONDO = "assets/images/mappa_definitiva.png"; 
+const PERCORSO_SFONDO = "assets/images/mappa.png"; 
 const TRASPARENZA_PAVIMENTI = 0;
 
 const PIATTAFORME_LUNGHE = [
