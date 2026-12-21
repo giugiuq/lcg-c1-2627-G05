@@ -64,7 +64,7 @@ const TRASPARENZA_SCALA = 0;
 const VEL_SCALA = 300;
 const TASTO_SU = PP.key_codes.UP;
 const TASTO_GIU = PP.key_codes.DOWN;
-const PERCORSO_SFONDO = "assets/images/Mappa_definitiva.png"; 
+const PERCORSO_SFONDO = "assets/images/mappa_definitiva.png"; 
 const TRASPARENZA_PAVIMENTI = 0;
 
 const PIATTAFORME_LUNGHE = [
@@ -97,7 +97,7 @@ const PIATTAFORME_CORTE = [
     { x: 5297, y: Y_TERRENO - 220, frame: 2 },
     { x: 5896, y: Y_TERRENO - 127, frame: 2 },
     { x: 8598, y: Y_TERRENO - 304, frame: 2 },
-    { x: 8702, y: Y_TERRENO - 129, frame: 2 },
+    { x: 8702, y: Y_TERRENO - 130, frame: 2 },
 ];
 
 const MURI = [

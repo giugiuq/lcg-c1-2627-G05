@@ -4,6 +4,7 @@ const PERCORSO_BOX = "assets/images/box_scelta1.png";
 const PERCORSO_ICONA = "assets/images/icon.png";
 const COLORE_TESTO = "0x3B2A1A";
 const DIMENSIONE_TESTO = 24;
+const PERCORSO_CORNICE = "assets/images/cornice.png";
 const A_BOX = 186;
 const X_ICONA = 0;
 const MARGINE_BASSO_ICONA = 0;
@@ -28,12 +29,21 @@ let ss_coppie;
 let testo_timer;
 let tempo_rimasto;
 let scelta_conclusa;
+let immagine_cornice;
+
 
 function preload_scelta(s) {
     immagine_box = PP.assets.image.load(s, PERCORSO_BOX);
     immagine_icona = PP.assets.image.load(s, PERCORSO_ICONA);
+    immagine_cornice = PP.assets.image.load(s, PERCORSO_CORNICE);
     ss_coppie = PP.assets.sprite.load_spritesheet(s,
         PERCORSO_COPPIE, L_FRAME_COPPIE, A_FRAME_COPPIE);
+}
+
+function crea_cornice(s) {
+    let cornice = PP.assets.image.add(s, immagine_cornice, 0, 0, 0, 0);
+    cornice.tile_geometry.scroll_factor_x = 0;
+    cornice.tile_geometry.scroll_factor_y = 0;
 }
 
 function create_scelta(s) {
