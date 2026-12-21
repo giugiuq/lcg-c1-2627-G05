@@ -1,9 +1,9 @@
-import { LARGHEZZA, ALTEZZA } from "../costanti.js";
+import { LARGHEZZA, ALTEZZA, FONT } from "../costanti.js";
 import { SCELTE, scelta_corrente, scelte_fatte } from "./sapienza.js";
 const PERCORSO_BOX = "assets/images/box_scelta1.png";
 const PERCORSO_ICONA = "assets/images/icon.png";
 const COLORE_TESTO = "0x3B2A1A";
-const DIMENSIONE_TESTO = 22;
+const DIMENSIONE_TESTO = 24;
 const A_BOX = 186;
 const X_ICONA = 0;
 const MARGINE_BASSO_ICONA = 0;
@@ -11,7 +11,6 @@ const MARGINE_BASSO_BOX = 22;
 const SOVRAPPOSIZIONE_ICONA_BOX = 0;
 const TASTO_SCELTA_A = PP.key_codes.A;
 const TASTO_SCELTA_B = PP.key_codes.B;
-const TESTO_COMANDI = "(premi A oppure B)";
 const PADDING_TESTO = 95;
 const PERCORSO_COPPIE = "assets/images/coppie_scelte.png";
 const L_FRAME_COPPIE = 351;
@@ -39,7 +38,7 @@ function preload_scelta(s) {
 
 function create_scelta(s) {
     let dati = SCELTE[scelta_corrente];
-    let testo = dati.testo + "\n\n" + TESTO_COMANDI;
+    let testo = dati.testo + "\n\n";
 
     let icona = PP.assets.image.add(s, immagine_icona,
         X_ICONA, ALTEZZA - MARGINE_BASSO_ICONA, 0, 1);
@@ -51,8 +50,7 @@ function create_scelta(s) {
     crea_coppia(s, x_box, y_box_basso - A_BOX - MARGINE_COPPIE_BOX);
     testo_timer = PP.shapes.text_styled_add(s,
         x_box + box.geometry.display_width, y_box_basso - A_BOX - MARGINE_TIMER,
-        " 10 ", DIMENSIONE_TESTO_TIMER, "Arial", "bold",
-        COLORE_TESTO_TIMER, COLORE_SFONDO_TIMER, 1, 1);
+        " 10 ", DIMENSIONE_TESTO_TIMER, FONT, "normal", COLORE_TESTO_TIMER, COLORE_SFONDO_TIMER, 1, 1);
     tempo_rimasto = DURATA_SCELTA;
     scelta_conclusa = false;
 
@@ -60,7 +58,7 @@ function create_scelta(s) {
     crea_coppia(s, x_box, y_box_basso - A_BOX - MARGINE_COPPIE_BOX);
     PP.shapes.text_styled_add(s,
         x_box + PADDING_TESTO, y_centro_box, testo,
-        DIMENSIONE_TESTO, "Arial", "normal", COLORE_TESTO, null, 0, 0.5);
+        DIMENSIONE_TESTO, FONT, "normal", COLORE_TESTO, null, 0, 0.5);
 }
 
 function crea_coppia(s, x, y_basso) {

@@ -1,31 +1,44 @@
-import { LARGHEZZA, ALTEZZA } from "../costanti.js";
+import { LARGHEZZA, ALTEZZA, FONT } from "../costanti.js";
 import { partita_vinta, qualcosa_storto } from "./sapienza.js";
-const NERO = "0x000000";
-const TASTO_RIGIOCA = PP.key_codes.SPACE;
-const TESTO_VITTORIA = "HAI VINTO!";
-const TESTO_SCONFITTA = "GAME OVER";
-const TESTO_STORTO = "QUALCOSA È ANDATO STORTO..";
 
-function preload_fine(s) {}
+const PERCORSO_FINALE_VITTORIA = "assets/images/finale_vittoria.png";
+const PERCORSO_FINALE_STORTO = "assets/images/finale_storto.png";
+const PERCORSO_FINALE_GAMEOVER = "assets/images/game_over.png";
+const COLORE_TESTO = "0xFFFFFF";
+const COLORE_SFONDO_TESTO = "0x000000";
+const TASTO_RIGIOCA = PP.key_codes.SPACE;
+const TESTO_RIGIOCA = " RIGIOCA (SPAZIO) ";
+const DIMENSIONE_RIGIOCA = 40;
+const MARGINE_RIGIOCA = 40;
+
+let immagine_vittoria;
+let immagine_storto;
+let immagine_gameover;
+
+function preload_fine(s) {
+    immagine_vittoria = PP.assets.image.load(s, PERCORSO_FINALE_VITTORIA);
+    immagine_storto = PP.assets.image.load(s, PERCORSO_FINALE_STORTO);
+    immagine_gameover = PP.assets.image.load(s, PERCORSO_FINALE_GAMEOVER);
+}
 
 function create_fine(s) {
-    let titolo = TESTO_SCONFITTA;
+    let immagine = immagine_gameover;
     if (partita_vinta) {
-        titolo = TESTO_VITTORIA;
+        immagine = immagine_vittoria;
     } else if (qualcosa_storto) {
-        titolo = TESTO_STORTO;
+        immagine = immagine_storto;
     }
-    PP.shapes.text_styled_add(s,
-        LARGHEZZA / 2, ALTEZZA / 3, titolo,
-        64, "Arial", "bold", NERO, null, 0.5, 0.5);
+    PP.assets.image.add(s, immagine, LARGHEZZA / 2, ALTEZZA / 2, 0.5, 0.5);
 
     PP.shapes.text_styled_add(s,
-        LARGHEZZA / 2, ALTEZZA / 2, "RIGIOCA (SPAZIO)",
-        40, "Arial", "bold", NERO, null, 0.5, 0.5);
+        LARGHEZZA / 2, ALTEZZA - MARGINE_RIGIOCA, TESTO_RIGIOCA,
+        DIMENSIONE_RIGIOCA, FONT, "normal",
+        COLORE_TESTO, COLORE_SFONDO_TESTO, 0.5, 1);
 }
 
 function update_fine(s) {
     if (PP.interactive.kb.is_key_just_down(s, TASTO_RIGIOCA)) {
+        PP.scenes.stop_overlay();
         PP.scenes.start("sapienza");
     }
 }

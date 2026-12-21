@@ -1,4 +1,4 @@
-import { LARGHEZZA, ALTEZZA } from "../costanti.js";
+import { LARGHEZZA, ALTEZZA, FONT } from "../costanti.js";
 const L_LIVELLO = 9608;
 const A_LIVELLO = 2128;
 const PERCORSO_CORNICE = "assets/images/cornice.png";
@@ -64,38 +64,38 @@ const TRASPARENZA_SCALA = 0;
 const VEL_SCALA = 300;
 const TASTO_SU = PP.key_codes.UP;
 const TASTO_GIU = PP.key_codes.DOWN;
-const PERCORSO_SFONDO = "assets/images/mappa_definitiva.png"; 
+const PERCORSO_SFONDO = "assets/images/Mappa_definitiva.png"; 
 const TRASPARENZA_PAVIMENTI = 0;
 
 const PIATTAFORME_LUNGHE = [
-    { x: 1140, y: Y_TERRENO - 141,  frame: 0 },
-    { x: 1502, y: Y_TERRENO - 240,  frame: 0 },
+    { x: 1140, y: Y_TERRENO - 150, frame: 0 },
     { x: 1814, y: Y_TERRENO - 946,  frame: 0 },
-    { x: 1854, y: Y_TERRENO - 141,  frame: 0 },
-    { x: 2301, y: Y_TERRENO - 141,  frame: 0 },
+    { x: 1854, y: Y_TERRENO - 150,  frame: 0 },
+    { x: 2301, y: Y_TERRENO - 150,  frame: 0 },
     { x: 2786, y: Y_TERRENO - 1023, frame: 0 },
 ];
 
 const PIATTAFORME_CORTE = [
     // marroni
-    { x: 1568, y: Y_TERRENO - 852, frame: 0 },
-    { x: 1596, y: Y_TERRENO - 482, frame: 0 },
-    { x: 2575, y: Y_TERRENO - 241, frame: 0 },
+    { x: 1568, y: Y_TERRENO - 922, frame: 0 },
+    { x: 1520, y: Y_TERRENO - 240,  frame: 0 },
+    { x: 1690, y: Y_TERRENO - 542, frame: 0 },
+    { x: 1470, y: Y_TERRENO - 592, frame: 0 },
+    { x: 2575, y: Y_TERRENO - 240, frame: 0 },
     { x: 2512, y: Y_TERRENO - 918,  frame: 0 },
     // grigie
-    { x: 3713, y: Y_TERRENO - 141, frame: 1 },
+    { x: 3713, y: Y_TERRENO - 150, frame: 1 },
     { x: 3987, y: Y_TERRENO - 251, frame: 1 },
     { x: 4294, y: Y_TERRENO - 181, frame: 1 },
     { x: 6673, y: Y_TERRENO - 137, frame: 1 },
     { x: 6842, y: Y_TERRENO - 220, frame: 1 },
-    { x: 7474, y: Y_TERRENO - 137, frame: 1 },
+    { x: 7474, y: Y_TERRENO - 150, frame: 1 },
     { x: 7659, y: Y_TERRENO - 220, frame: 1 },
     // tavolini
     { x: 4896, y: Y_TERRENO - 127, frame: 2 },
     { x: 5097, y: Y_TERRENO - 170, frame: 2 },
     { x: 5297, y: Y_TERRENO - 220, frame: 2 },
     { x: 5896, y: Y_TERRENO - 127, frame: 2 },
-    { x: 8494, y: Y_TERRENO - 188, frame: 2 },
     { x: 8598, y: Y_TERRENO - 304, frame: 2 },
     { x: 8702, y: Y_TERRENO - 129, frame: 2 },
 ];
@@ -116,8 +116,6 @@ const PAVIMENTI = [
     { x: 2748, y: Y_TERRENO - 776, l: 324, a: 16 },
     { x: 2424, y: Y_TERRENO - 1326, l: 423, a: 16 },
     { x: 2868, y: Y_TERRENO - 1326, l: 186, a: 16 },
-    { x: 5165, y: Y_TERRENO - 518, l: 630, a: 12 },
-    { x: 5895, y: Y_TERRENO - 518, l: 510, a: 12 },
     { x: 8798, y: Y_TERRENO - 385, l: 272, a: 16 },
     { x: 9165, y: Y_TERRENO - 385, l: 132, a: 16 },
 ];
@@ -131,29 +129,39 @@ const VELOCITA_ANIMAZIONE_OGGETTO = 4;
 export const SCELTE = [
     { testo: "E pensare che molte persone lo consumano, rovinandosi i polmoni!",
         corretta: "a",
-      a: { nome: "Tabacco", x: 1925, y: Y_TERRENO - 1025, frame: 0 },
-      b: { nome: "Incenso", x: 1965, y: Y_TERRENO - 1025, frame: 1 } },
+    a: { nome: "Tabacco", x: 737, y: Y_TERRENO - 475, frame: 0 },
+    b: { nome: "Incenso", x: 777, y: Y_TERRENO - 475, frame: 1 }
+},
     { testo: "E’ un ingrediente che amo aggiungere nei dolci. ",
         corretta: "b",
-      a: { nome: "Curcuma", x: 2100, y: Y_TERRENO - 408, frame: 2 },
-      b: { nome: "Cannella", x: 2140, y: Y_TERRENO - 408, frame: 3 } },
+    a: { nome: "Curcuma", x: 2046, y: Y_TERRENO - 78, frame: 2 },
+    b: { nome: "Cannella", x: 2086, y: Y_TERRENO - 78, frame: 3 }},
     { testo: "Il laboratorio dovrà aver pagato tanto per avere scorte di questa...",
-        corretta: "a",
-      a: { nome: "Vaniglia", x: 3910, y: Y_TERRENO - 309, frame: 4 },
-      b: { nome: "Mandorla", x: 3950, y: Y_TERRENO - 309, frame: 5 } },
+        corretta: "b",
+    a: { nome: "Vaniglia", x: 2496, y: Y_TERRENO - 1383, frame: 4 },
+    b: { nome: "Mandorla", x: 2536, y: Y_TERRENO - 1383, frame: 5 }},
     { testo: "Una volta raffinato diventa proprio dolce!",
-        corretta: "b",
-      a: { nome: "Caffè", x: 5300, y: Y_TERRENO - 339, frame: 6 },
-      b: { nome: "Cacao", x: 5340, y: Y_TERRENO - 339, frame: 7 } },
-    { testo: "Che sapore esotico!",
         corretta: "a",
-      a: { nome: "Datteri", x: 7765, y: Y_TERRENO - 419, frame: 8 },
-      b: { nome: "Miele", x: 7805, y: Y_TERRENO - 419, frame: 9 } },
-    { testo: "Il calore di questo aroma è indescrivibile.",
+    a: { nome: "Caffè", x: 5264, y: Y_TERRENO - 20, frame: 6 },
+    b: { nome: "Cacao", x: 5304, y: Y_TERRENO - 20, frame: 7 }},
+    { testo: "Che sapore esotico!",
         corretta: "b",
-      a: { nome: "Patchouli", x: 8780, y: Y_TERRENO - 408, frame: 10 },
-      b: { nome: "Fava tonka", x: 8820, y: Y_TERRENO - 408, frame: 11 } },
+    a: { nome: "Datteri", x: 6291, y: Y_TERRENO - 40, frame: 8 },
+    b: { nome: "Miele", x: 6331, y: Y_TERRENO - 40, frame: 9 } },
+    { testo: "Il calore di questo aroma è indescrivibile.",
+        corretta: "a",
+    a: { nome: "Patchouli", x: 8021, y: Y_TERRENO - 40, frame: 10 },
+    b: { nome: "Fava tonka", x: 8061, y: Y_TERRENO - 40, frame: 11 } },
 ];
+
+const PERCORSO_BARRA = "assets/images/inventario.png";
+const X_BARRA = 20;
+const Y_BARRA = 110;
+const COLONNE_BARRA = 6;
+const X_PRIMO_SLOT = 23;
+const Y_PRIMO_SLOT = 19;
+const PASSO_SLOT_X = 48;
+const PASSO_SLOT_Y = 48;
 
 const X_UOMO_MIN = 950;
 const X_UOMO_MAX = 1400;
@@ -178,11 +186,11 @@ const DURATA_KO = 1500;
 
 const UOMINI = [
     { x: 1145, y: Y_UOMO, raggio: 200, tipo: 0 },
-    { x: 2500, y: Y_UOMO, raggio: 200, tipo: 1 },
-    { x: 6000, y: Y_UOMO, raggio: 300, tipo: 2 },
+    { x: 2889, y: Y_UOMO, raggio: 200, tipo: 1 },
+    { x: 6397, y: Y_UOMO, raggio: 300, tipo: 2 },
 ];
 
-const VEL_SALTO = 850;
+const VEL_SALTO = 900;
 const TASTO_SALTO = PP.key_codes.SPACE;
 const VEL_CORSA = 350;
 const TASTO_SX = PP.key_codes.LEFT;
@@ -243,6 +251,11 @@ let traguardo_toccato_fino;
 let finale_in_corso;
 let ss_dialoghi;
 let immagine_cornice;
+let oggetti_scelta;
+let immagine_barra;
+let slot_barra;
+let oggetti_in_barra;
+let scelta_in_barra;
 
 //preload livello
 
@@ -264,12 +277,15 @@ function preload(s) {
     PERCORSO_DIALOGHI, L_FRAME_DIALOGO, A_FRAME_DIALOGO);
     ss_oggetti = PP.assets.sprite.load_spritesheet(s,
     PERCORSO_OGGETTI, L_FRAME_OGGETTO, A_FRAME_OGGETTO);
+    immagine_barra = PP.assets.image.load(s, PERCORSO_BARRA);
 }
 
 
 //creazione livello
 
 function create(s) {
+    oggetti_in_barra = 0;
+    scelta_in_barra = [false, false, false, false, false, false];
     uomini = [];
     colpi_subiti = 0;
     invulnerabile_fino = 0;
@@ -291,10 +307,53 @@ function create(s) {
     crea_traguardo(s);
     crea_dialoghi(s);
     crea_cuori(s);
+    crea_barra_oggetti(s);
     crea_bottone_finale(s);
 }
 
 //miscellanea1
+
+function crea_barra_oggetti(s) {
+    let barra = PP.assets.image.add(s, immagine_barra, X_BARRA, Y_BARRA, 0, 0);
+    barra.tile_geometry.scroll_factor_x = 0;
+    barra.tile_geometry.scroll_factor_y = 0;
+
+    slot_barra = [];
+    for (let numero = 0; numero < SCELTE.length; numero++) {
+        let colonna = numero % COLONNE_BARRA;
+        let riga = Math.floor(numero / COLONNE_BARRA);
+        let x = X_BARRA + X_PRIMO_SLOT + colonna * PASSO_SLOT_X;
+        let y = Y_BARRA + Y_PRIMO_SLOT + riga * PASSO_SLOT_Y;
+        let slot = PP.assets.sprite.add(s, ss_oggetti, x, y, 0.5, 0.5);
+        slot.tile_geometry.scroll_factor_x = 0;
+        slot.tile_geometry.scroll_factor_y = 0;
+        slot.visibility.hidden = true;
+        slot_barra.push(slot);
+    }
+}
+
+function aggiorna_barra_oggetti() {
+    for (let numero = 0; numero < SCELTE.length; numero++) {
+        let lettera = scelte_fatte[numero];
+        if ((lettera == "a" || lettera == "b") && scelta_in_barra[numero] == false) {
+            scelta_in_barra[numero] = true;
+            let dati = SCELTE[numero].a;
+            if (lettera == "b") {
+                dati = SCELTE[numero].b;
+            }
+            metti_in_barra(dati);
+        }
+    }
+}
+
+function metti_in_barra(dati) {
+    let slot = slot_barra[oggetti_in_barra];
+    oggetti_in_barra = oggetti_in_barra + 1;
+    let nome = "barra_" + dati.frame;
+    PP.assets.sprite.animation_add_list(slot, nome, [dati.frame * FRAME_PER_OGGETTO], 1, 0);
+    PP.assets.sprite.animation_play(slot, nome);
+    slot.visibility.hidden = false;
+}
 
 function azzera_scelte() {
     scelte_fatte = [];
@@ -362,7 +421,7 @@ function avvia_animazione_finale(s) {
 }
 
 function vai_al_risultato(s) {
-    PP.scenes.start("fine");
+    PP.scenes.start_overlay("fine");
 }
 
 function crea_sfondo(s) {
@@ -616,11 +675,13 @@ function tocca_scala(s, a, b) {
 }
 
 function crea_oggetti(s) {
+    oggetti_scelta = [];
     for (let numero = 0; numero < SCELTE.length; numero++) {
+        oggetti_scelta.push([]);
         crea_oggetto(s, SCELTE[numero].a, numero);
         crea_oggetto(s, SCELTE[numero].b, numero);
     }
-}
+}3
 
 function crea_oggetto(s, dati, numero) {
     let oggetto = PP.assets.sprite.add(s, ss_oggetti, dati.x, dati.y, 0.5, 0.5);
@@ -634,7 +695,8 @@ function crea_oggetto(s, dati, numero) {
 
     oggetto.numero_scelta = numero;
     PP.physics.add(s, oggetto, PP.physics.type.STATIC);
-PP.physics.add_overlap_f(s, rosa, oggetto, tocca_oggetto);
+    PP.physics.add_overlap_f(s, rosa, oggetto, tocca_oggetto);
+    oggetti_scelta[numero].push(oggetto);
 }
 
 function tocca_oggetto(s, a, b) {
@@ -648,7 +710,14 @@ function tocca_oggetto(s, a, b) {
     if (scelte_fatte[numero] == "") {
         scelte_fatte[numero] = "in_corso";
         scelta_corrente = numero;
+        raccogli_oggetti(numero);
         PP.scenes.start_overlay("scelta");
+    }
+}
+
+function raccogli_oggetti(numero) {
+    for (const oggetto of oggetti_scelta[numero]) {
+        PP.assets.destroy(oggetto);
     }
 }
 
@@ -700,7 +769,7 @@ function scelte_tutte_corrette() {
 function fine_partita(s, a, b) {
     partita_vinta = false;
     qualcosa_storto = false;
-    PP.scenes.start("fine");
+    PP.scenes.start_overlay("fine");
 }
 
 //update livello
@@ -708,6 +777,7 @@ function fine_partita(s, a, b) {
 function update(s) {
     pattuglia_uomini(s);
     aggiorna_dialoghi(s);
+    aggiorna_barra_oggetti();
     aggiorna_bottone_finale(s);
     if (rosa_ko || finale_in_corso) {
         return;
@@ -841,3 +911,4 @@ function aggiorna_invulnerabilita(s) {
 function destroy(s) {}
 
 PP.scenes.add("sapienza", preload, create, update, destroy);
+

@@ -1,5 +1,3 @@
-import { LARGHEZZA, ALTEZZA } from "../costanti.js";
-
 const PERCORSI_TAVOLE = [
     "assets/images/tavola_1_a1.png",
     "assets/images/tavola_2_b1.png",
@@ -8,14 +6,16 @@ const PERCORSI_TAVOLE = [
 const TASTO_AVANTI = PP.key_codes.RIGHT;
 const TASTO_INDIETRO = PP.key_codes.LEFT;
 const TASTO_MENU = PP.key_codes.ESC;
-const COLORE_TESTO_COMANDI = "0xFFFFFF";
-const COLORE_SFONDO_COMANDI = "0x000000";
-const DIMENSIONE_TESTO_COMANDI = 24;
+const X_BOTTONE_INDIETRO = 48;
+const X_BOTTONE_AVANTI = 1236;
+const Y_BOTTONI = 362;
+const LATO_BOTTONI = 80;
+const COLORE_BOTTONI = "0x000000";
+const TRASPARENZA_BOTTONI = 0;
 
 let immagini_tavole;
 let tavole;
 let tavola_corrente;
-let testo_comandi;
 
 function preload_storia(s) {
     immagini_tavole = [];
@@ -30,32 +30,44 @@ function create_storia(s) {
     for (const immagine of immagini_tavole) {
         tavole.push(PP.assets.image.add(s, immagine, 0, 0, 0, 0));
     }
-    testo_comandi = PP.shapes.text_styled_add(s,
-        LARGHEZZA / 2, ALTEZZA - 20, "",
-        DIMENSIONE_TESTO_COMANDI, "Arial", "bold",
-        COLORE_TESTO_COMANDI, COLORE_SFONDO_COMANDI, 0.5, 1);
+    crea_bottone_storia(s, X_BOTTONE_INDIETRO, vai_indietro);
+    crea_bottone_storia(s, X_BOTTONE_AVANTI, vai_avanti);
     mostra_tavola();
+}
+
+function crea_bottone_storia(s, x, azione) {
+    let bottone = PP.shapes.rectangle_add(s,
+        x, Y_BOTTONI, LATO_BOTTONI, LATO_BOTTONI,
+        COLORE_BOTTONI, TRASPARENZA_BOTTONI);
+    PP.interactive.mouse.add(bottone, "pointerdown", azione);
 }
 
 function mostra_tavola() {
     for (let numero = 0; numero < tavole.length; numero++) {
         tavole[numero].visibility.hidden = (numero != tavola_corrente);
     }
-    PP.shapes.text_change(testo_comandi,
-        " " + (tavola_corrente + 1) + " / " + tavole.length
-        + "      ← →  sfoglia      ESC  menu ");
 }
 
-function update_storia(s) {
-    if (PP.interactive.kb.is_key_just_down(s, TASTO_AVANTI)
-        && tavola_corrente < tavole.length - 1) {
+function vai_avanti() {
+    if (tavola_corrente < tavole.length - 1) {
         tavola_corrente = tavola_corrente + 1;
         mostra_tavola();
     }
-    if (PP.interactive.kb.is_key_just_down(s, TASTO_INDIETRO)
-        && tavola_corrente > 0) {
+}
+
+function vai_indietro() {
+    if (tavola_corrente > 0) {
         tavola_corrente = tavola_corrente - 1;
         mostra_tavola();
+    }
+}
+
+function update_storia(s) {
+    if (PP.interactive.kb.is_key_just_down(s, TASTO_AVANTI)) {
+        vai_avanti();
+    }
+    if (PP.interactive.kb.is_key_just_down(s, TASTO_INDIETRO)) {
+        vai_indietro();
     }
     if (PP.interactive.kb.is_key_just_down(s, TASTO_MENU)) {
         PP.scenes.start("menu");

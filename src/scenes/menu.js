@@ -1,3 +1,4 @@
+import { LARGHEZZA, ALTEZZA, FONT } from "../costanti.js";
 const PERCORSO_SFONDO_MENU = "assets/images/sfondo_menu.png";
 const TITOLO_MENU = "Il profumo";
 const TITOLO_MENU_1 = "della sapienza";
@@ -39,13 +40,13 @@ function create_menu(s) {
 function crea_titolo_menu(s) {
     PP.shapes.text_styled_add(s,
         X_TITOLO_MENU, Y_TITOLO_MENU, TITOLO_MENU,
-        DIMENSIONE_TITOLO_MENU, "Arial", "bold", COLORE_TITOLO_MENU, null, 0.5, 0.5);
+        DIMENSIONE_TITOLO_MENU, FONT, "normal", COLORE_TITOLO_MENU, null, 0.5, 0.5);
 }
 
 function crea_titolo_menu_1(s) {
     PP.shapes.text_styled_add(s,
         X_TITOLO_MENU_1, Y_TITOLO_MENU_1, TITOLO_MENU_1,
-        DIMENSIONE_TITOLO_MENU, "Arial", "bold", COLORE_TITOLO_MENU, null, 0.5, 0.5);
+        DIMENSIONE_TITOLO_MENU, FONT, "normal", COLORE_TITOLO_MENU, null, 0.5, 0.5);
 }
 
 function crea_bottone_menu(s, testo, x, y, azione) {
@@ -57,7 +58,7 @@ function crea_bottone_menu(s, testo, x, y, azione) {
 
     PP.shapes.text_styled_add(s,
         x, y, testo,
-        DIMENSIONE_TESTO_BOTTONE_MENU, "Arial", "bold", COLORE_TESTO_BOTTONE_MENU, null, 0.5, 0.5);
+        DIMENSIONE_TESTO_BOTTONE_MENU, FONT, "normal", COLORE_TESTO_BOTTONE_MENU, null, 0.5, 0.5);
 }
 function crea_sfondo_menu(s) {
     PP.assets.image.add(s, immagine_sfondo_menu, 0, 0, 0, 0);
