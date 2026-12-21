@@ -1,5 +1,5 @@
 import { LARGHEZZA, ALTEZZA, FONT } from "../costanti.js";
-const PERCORSO_SFONDO_MENU = "assets/images/COPERTINA.png";
+const PERCORSO_SFONDO_MENU = "assets/images/COPERTINA2.png";
 
 const DIMENSIONE_TITOLO_MENU = 72;
 const COLORE_TITOLO_MENU = "0x000000";
@@ -10,7 +10,7 @@ const Y_GIOCA_MENU = 460;
 const X_STORIA_MENU = 980;
 const Y_STORIA_MENU = 370;
 const X_CREDITI_MENU = 980;
-const Y_CREDITI_MENU = 545;
+const Y_CREDITI_MENU = 550;
 const COLORE_BOTTONE_MENU = "0x000000";
 const TRASPARENZA_BOTTONE_MENU = 0;
 const COLORE_TESTO_BOTTONE_MENU = "0x000000";
