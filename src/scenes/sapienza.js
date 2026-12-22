@@ -95,8 +95,8 @@ const PIATTAFORME_CORTE = [
     { x: 5097, y: Y_TERRENO - 170, frame: 2 },
     { x: 5297, y: Y_TERRENO - 220, frame: 2 },
     { x: 5896, y: Y_TERRENO - 127, frame: 2 },
-    { x: 8702, y: Y_TERRENO - 340, frame: 2 },
-    { x: 8598, y: Y_TERRENO - 130, frame: 2 },
+    { x: 8652, y: Y_TERRENO - 340, frame: 2 },
+    { x: 8598, y: Y_TERRENO - 150, frame: 2 },
 ];
 
 const MURI = [
