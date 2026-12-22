@@ -18,14 +18,13 @@ const COLORE_TRAGUARDO = "0x00C853";
 const TRASPARENZA_TRAGUARDO = 0.4;
 const TRASPARENZA_TERRENO = 0; 
 
-const TESTO_BOTTONE_FINALE = "Scopri il risultato";
+const PERCORSO_BOTTONE_FINALE = "assets/images/bottone_finale.png";
+const TRASPARENZA_BOTTONE_FINALE = 0;
 const X_BOTTONE_FINALE = LARGHEZZA / 2;
 const Y_BOTTONE_FINALE = ALTEZZA - 100;
 const L_BOTTONE_FINALE = 440;
 const A_BOTTONE_FINALE = 100;
 const COLORE_BOTTONE_FINALE = "0x00C853";
-const COLORE_TESTO_BOTTONE_FINALE = "0xFFFFFF";
-const DIMENSIONE_TESTO_BOTTONE_FINALE = 36;
 const TOLLERANZA_TRAGUARDO = 100;
 const DURATA_ANIMAZIONE_FINALE = 2000;
 const PERCORSO_ANIMAZIONE_FINALE = "assets/images/animazione_sprite_finale.png";
@@ -245,7 +244,8 @@ let ss_cuori;
 let cuori;
 let ss_oggetti;
 let bottone_finale;
-let testo_bottone_finale;
+let immagine_bottone_finale;
+let asset_bottone_finale;
 let ss_animazione_finale;
 let traguardo_toccato_fino;
 let finale_in_corso;
@@ -278,6 +278,7 @@ function preload(s) {
     ss_oggetti = PP.assets.sprite.load_spritesheet(s,
     PERCORSO_OGGETTI, L_FRAME_OGGETTO, A_FRAME_OGGETTO);
     immagine_barra = PP.assets.image.load(s, PERCORSO_BARRA);
+    immagine_bottone_finale = PP.assets.image.load(s, PERCORSO_BOTTONE_FINALE);
 }
 
 
@@ -363,22 +364,28 @@ function azzera_scelte() {
 }
 
 function crea_bottone_finale(s) {
+    asset_bottone_finale = PP.assets.image.add(s, immagine_bottone_finale,
+        X_BOTTONE_FINALE, Y_BOTTONE_FINALE, 0.5, 0.5);
+    asset_bottone_finale.tile_geometry.scroll_factor_x = 0;
+    asset_bottone_finale.tile_geometry.scroll_factor_y = 0;
+
     bottone_finale = PP.shapes.rectangle_add(s,
         X_BOTTONE_FINALE, Y_BOTTONE_FINALE,
-        L_BOTTONE_FINALE, A_BOTTONE_FINALE, COLORE_BOTTONE_FINALE, 1);
+        L_BOTTONE_FINALE, A_BOTTONE_FINALE,
+        COLORE_BOTTONE_FINALE, TRASPARENZA_BOTTONE_FINALE);
     bottone_finale.tile_geometry.scroll_factor_x = 0;
     bottone_finale.tile_geometry.scroll_factor_y = 0;
     PP.interactive.mouse.add(bottone_finale, "pointerdown", premi_bottone_finale);
 
-    testo_bottone_finale = PP.shapes.text_styled_add(s,
-        X_BOTTONE_FINALE, Y_BOTTONE_FINALE, TESTO_BOTTONE_FINALE,
-        DIMENSIONE_TESTO_BOTTONE_FINALE, "Arial", "bold",
-        COLORE_TESTO_BOTTONE_FINALE, null, 0.5, 0.5);
-    testo_bottone_finale.tile_geometry.scroll_factor_x = 0;
-    testo_bottone_finale.tile_geometry.scroll_factor_y = 0;
-
+    asset_bottone_finale.visibility.hidden = true;
     bottone_finale.visibility.hidden = true;
-    testo_bottone_finale.visibility.hidden = true;
+}
+
+function aggiorna_bottone_finale(s) {
+    let sul_traguardo = PP.timers.get_time(s) < traguardo_toccato_fino;
+    let visibile = sul_traguardo && finale_in_corso == false;
+    asset_bottone_finale.visibility.hidden = (visibile == false);
+    bottone_finale.visibility.hidden = (visibile == false);
 }
 
 function crea_cornice(s) {
@@ -387,12 +394,6 @@ function crea_cornice(s) {
     cornice.tile_geometry.scroll_factor_y = 0;
 }
 
-function aggiorna_bottone_finale(s) {
-    let sul_traguardo = PP.timers.get_time(s) < traguardo_toccato_fino;
-    let visibile = sul_traguardo && finale_in_corso == false;
-    bottone_finale.visibility.hidden = (visibile == false);
-    testo_bottone_finale.visibility.hidden = (visibile == false);
-}
 
 function premi_bottone_finale(s) {
     if (finale_in_corso) {
