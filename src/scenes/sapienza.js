@@ -186,7 +186,7 @@ const DURATA_KO = 1500;
 const UOMINI = [
     { x: 1705, y: Y_UOMO, raggio: 700, tipo: 0 },
     { x: 4749, y: Y_UOMO, raggio: 850, tipo: 1 },
-    { x: 6397, y: Y_UOMO, raggio: 300, tipo: 2 },
+    { x: 6797, y: Y_UOMO, raggio: 500, tipo: 2 },
 ];
 
 const VEL_SALTO = 900;

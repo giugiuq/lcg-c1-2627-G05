@@ -55,6 +55,8 @@ function vai_avanti() {
     if (tavola_corrente < tavole.length - 1) {
         tavola_corrente = tavola_corrente + 1;
         mostra_tavola();
+    } else {
+        PP.scenes.start("sapienza");
     }
 }
 
@@ -62,8 +64,11 @@ function vai_indietro() {
     if (tavola_corrente > 0) {
         tavola_corrente = tavola_corrente - 1;
         mostra_tavola();
+    } else {
+        PP.scenes.start("menu");
     }
 }
+
 
 function update_storia(s) {
     if (PP.interactive.kb.is_key_just_down(s, TASTO_AVANTI)) {
