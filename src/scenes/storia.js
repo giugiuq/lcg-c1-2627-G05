@@ -1,7 +1,10 @@
 const PERCORSI_TAVOLE = [
+    "assets/images/tavola1.1.png",
     "assets/images/tavola_1_a1.png",
+    "assets/images/tavola1.2.png",
     "assets/images/tavola_2_b1.png",
-    "assets/images/tavola_3.png",
+    "assets/images/tavola1.3.png",
+    "assets/images/tavola3.1.png",
 ];
 const TASTO_AVANTI = PP.key_codes.RIGHT;
 const TASTO_INDIETRO = PP.key_codes.LEFT;
