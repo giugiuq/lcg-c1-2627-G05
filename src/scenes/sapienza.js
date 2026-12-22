@@ -95,8 +95,8 @@ const PIATTAFORME_CORTE = [
     { x: 5097, y: Y_TERRENO - 170, frame: 2 },
     { x: 5297, y: Y_TERRENO - 220, frame: 2 },
     { x: 5896, y: Y_TERRENO - 127, frame: 2 },
-    { x: 8598, y: Y_TERRENO - 304, frame: 2 },
-    { x: 8702, y: Y_TERRENO - 130, frame: 2 },
+    { x: 8702, y: Y_TERRENO - 340, frame: 2 },
+    { x: 8598, y: Y_TERRENO - 130, frame: 2 },
 ];
 
 const MURI = [
@@ -184,8 +184,8 @@ const DURATA_COLPITA = 500;
 const DURATA_KO = 1500;
 
 const UOMINI = [
-    { x: 1145, y: Y_UOMO, raggio: 200, tipo: 0 },
-    { x: 2889, y: Y_UOMO, raggio: 200, tipo: 1 },
+    { x: 1705, y: Y_UOMO, raggio: 700, tipo: 0 },
+    { x: 4749, y: Y_UOMO, raggio: 850, tipo: 1 },
     { x: 6397, y: Y_UOMO, raggio: 300, tipo: 2 },
 ];
 
@@ -296,23 +296,32 @@ function create(s) {
     finale_in_corso = false;
     azzera_scelte();
     crea_sfondo(s);
-    crea_cornice(s);
+    crea_oggetti(s);
     crea_terreno(s);
     crea_rosa(s);
     crea_uomini(s);
+    collega_oggetti(s);
     crea_camera(s);
     crea_piattaforme(s);
     crea_pavimenti(s);
     crea_scale(s);
-    crea_oggetti(s);
     crea_traguardo(s);
     crea_dialoghi(s);
+    crea_cornice(s);
     crea_cuori(s);
     crea_barra_oggetti(s);
     crea_bottone_finale(s);
 }
 
 //miscellanea1
+
+function collega_oggetti(s) {
+    for (const lista of oggetti_scelta) {
+        for (const oggetto of lista) {
+            PP.physics.add_overlap_f(s, rosa, oggetto, tocca_oggetto);
+        }
+    }
+}
 
 function crea_barra_oggetti(s) {
     let barra = PP.assets.image.add(s, immagine_barra, X_BARRA, Y_BARRA, 0, 0);
@@ -696,7 +705,6 @@ function crea_oggetto(s, dati, numero) {
 
     oggetto.numero_scelta = numero;
     PP.physics.add(s, oggetto, PP.physics.type.STATIC);
-    PP.physics.add_overlap_f(s, rosa, oggetto, tocca_oggetto);
     oggetti_scelta[numero].push(oggetto);
 }
 

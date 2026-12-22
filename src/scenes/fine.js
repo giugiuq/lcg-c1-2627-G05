@@ -7,9 +7,10 @@ const PERCORSO_FINALE_GAMEOVER = "assets/images/game_over.png";
 const COLORE_TESTO = "0xFFFFFF";
 const COLORE_SFONDO_TESTO = "0x000000";
 const TASTO_RIGIOCA = PP.key_codes.SPACE;
-const TESTO_RIGIOCA = " RIGIOCA (SPAZIO) ";
+const TESTO_RIGIOCA = " RIGIOCA (SPAZIO)     MENU (ESC) ";
 const DIMENSIONE_RIGIOCA = 40;
 const MARGINE_RIGIOCA = 40;
+const TASTO_MENU = PP.key_codes.ESC;
 
 let immagine_vittoria;
 let immagine_storto;
@@ -40,6 +41,9 @@ function update_fine(s) {
     if (PP.interactive.kb.is_key_just_down(s, TASTO_RIGIOCA)) {
         PP.scenes.stop_overlay();
         PP.scenes.start("sapienza");
+    } else if (PP.interactive.kb.is_key_just_down(s, TASTO_MENU)) {
+        PP.scenes.stop_overlay();
+        PP.scenes.start("menu");
     }
 }
 
